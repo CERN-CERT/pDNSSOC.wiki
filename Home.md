@@ -8,7 +8,7 @@
 pDNSSOC is a minimalistic component allowing DNS data to be centrally collected, and correlated with malicious domains / IPs from a MISP instance.
 
 ### Contents
-* Overview
-* Installation
-* Configuration
-* Maintenance
+* [Overview](../overview)
+* [Installation](../installation)
+* [Configuration](../configuration)
+* [Maintenance](../maintenance)
