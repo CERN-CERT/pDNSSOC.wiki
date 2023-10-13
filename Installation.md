@@ -1,0 +1,70 @@
+A complete pDNSSOC deployment requires: 
+  * A collector on the DNS server
+  * The correlation solution (pDNSSOC)
+
+## Client
+1. Install `go-dnscollector`
+    ```sh
+    curl -LO  "https://github.com/dmachard/go-dnscollector/releases/download/v${GO_DNSCOLLECTOR_VERSION}/go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
+    tar xvf "go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
+    mv go-dnscollector /usr/bin/
+    ```
+2. Modify the collector config file based on the [client template](../tree/main/files/configuration/dnscollector/client.yml).
+3. Start the collector
+    ```sh
+    go-dnscollector -c client.yml
+    ```
+
+## Server
+
+### Direct
+1. Ensure the following requirements are installed:
+  * python3
+  * supervisor
+  * superfsmon
+
+2. Install `go-dnscollector`
+    ```sh
+    curl -LO  "https://github.com/dmachard/go-dnscollector/releases/download/v${GO_DNSCOLLECTOR_VERSION}/go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
+    tar xvf "go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
+    mv go-dnscollector /usr/bin/
+    ```
+3. Modify the collector config file based on the [server template](../tree/main/files/configuration/dnscollector/server.yml) and place under `/etc/dnscollector/config.yml`
+4. Create the required files for storing incoming DNS logs:
+    ```sh
+    mkdir -p /var/dnscollector/matches
+    ```
+5. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh) to `/var/dnscollector/postrotate_query.sh`
+6. Ensure that the collecting port set in the previous step is accessible.
+7. Install `pdnssoc-cli`
+    ```sh
+    pip install pdnssoc-cli
+    ```
+8. Modify the pdnssoccli config file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For further info head to the [configuration documentation](./configuration).
+9. Install `supervisor` tooling
+    ```sh
+    pip install supervisor superfsmon
+    ```
+9.  Launch `supervisord` with the config file of the [template](../tree/main/files/configuration/supervisor/supervisord.conf).
+    ```ssh
+    supervisord -c supervisord.conf
+    ```
+10. That's it. Alerts can be found at `/var/dnscollector/alerts`.
+
+### Docker
+All of the previous steps for the server part can be automated using the dockerized pdnssoc version:
+
+1. Install `docker`, `docker-compose` and `git`.
+2. Fetch pdnssoc:
+    ```sh
+    git clone --depth 1 --branch LATEST_RELEASE_TAG https://github.com/CERN-CERT/pDNSSOC.git
+    ```
+3. `cd files/docker`
+4. Populate `pdnssoccli.yml` according to the [configuration documentation](./configuration).
+5. Run `docker-compose up`
+
+In case you need to re-build the image, please use the following (after adjusting the tags to match the latest dependency versions):
+```sh
+cd files/docker
+docker build . -t pdnssoc --build-arg GO_DNSCOLLECTOR_VERSION="0.35.0" --build-arg PDNSSOC_CLI_VERSION="v0.0.2"
+```
