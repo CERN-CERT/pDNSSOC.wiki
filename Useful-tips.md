@@ -1,0 +1,2 @@
+## Archived logs
+pDNSSOC supports archiving old logs in `correlation.archive_dir`. Files in this directory are compressed DNS logs. Given that `pDNSSOC` supports correlating up to date MISP attributes with past DNS logs, these are not filtered but the complete set of DNS logs ingested by `go-dnscollector`. These logs may accumulate and fill up disk space so it is useful to apply some kind of retention policy there. 
