@@ -11,4 +11,4 @@ pDNSSOC is a minimalistic component allowing DNS data to be centrally collected,
 * [Overview](./overview)
 * [Installation](./installation)
 * [Configuration](./configuration)
-* [Maintenance](./Useful-tips)
+* [Useful tips](./Useful-tips)
