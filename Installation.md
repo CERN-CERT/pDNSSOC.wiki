@@ -41,9 +41,10 @@ A complete pDNSSOC deployment requires:
     mv go-dnscollector /usr/bin/
     ```
 3. Create the directories:
-  * 
+  * To store configuration files:
     ```sh
-/etc/dnscollector/
+    mkdir -p /etc/dnscollector/
+    ```
   * To store incoming DNS logs:
     ```sh
     mkdir -p /var/dnscollector/matches
