@@ -68,7 +68,7 @@ A complete pDNSSOC deployment requires:
     ```sh
     pip install supervisor superfsmon
     ```
-9.  Create the supervisord configuration file (`supervisord.conf`) under `/etc/pdnssoccli` and modify it based on the [template](../tree/main/files/configuration/supervisor/supervisord.conf). Finally, Launch `supervisord`.
+9.  Create the supervisord configuration file (`supervisord.conf`) under `/etc/pdnssoccli` and modify it based on the [template](../tree/main/files/configuration/supervisor/supervisord.conf). Finally, launch `supervisord`.
     ```ssh
     supervisord -c /etc/pdnssoccli/supervisord.conf
     ```
