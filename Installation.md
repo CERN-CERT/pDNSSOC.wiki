@@ -2,7 +2,7 @@ A complete pDNSSOC deployment requires:
   * A collector on the DNS server
   * The correlation solution (pDNSSOC)
 
-## Client
+## DNS sensor (pDNSSOC client)
 1. Install `go-dnscollector`
     ```sh
     curl -LO  "https://github.com/dmachard/go-dnscollector/releases/download/v${GO_DNSCOLLECTOR_VERSION}/go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
@@ -15,7 +15,7 @@ A complete pDNSSOC deployment requires:
     go-dnscollector -c client.yml
     ```
 
-## Server
+## pDNSSOC (pDNSSOC server)
 
 ### Direct
 1. Ensure the following requirements are installed:
