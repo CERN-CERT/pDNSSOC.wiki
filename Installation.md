@@ -20,10 +20,10 @@ A complete pDNSSOC deployment requires:
     tar xvf "go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     mv go-dnscollector /usr/bin/
     ```
-2. Modify the collector config file based on the [client template](../tree/main/files/configuration/dnscollector/client.yml).
+2. Adjust the configuration file, which is automatically generated as config.yml. Alternatively, create a new configuration file based on the provided [client template](../tree/main/files/configuration/dnscollector/client.yml).
 3. Start the collector
     ```sh
-    go-dnscollector -c client.yml
+    go-dnscollector -c config.yml
     ```
 
 ## pDNSSOC (pDNSSOC server)
@@ -49,7 +49,7 @@ A complete pDNSSOC deployment requires:
     ```sh
     mkdir -p /var/dnscollector/matches
     ```
-4. Modify the collector config file based on the [server template](../tree/main/files/configuration/dnscollector/server.yml) and place under `/etc/dnscollector/config.yml`
+4. Adjust the configuration file, which is automatically generated as config.yml. Alternatively, create a new configuration file based on the provided [server template](../tree/main/files/configuration/dnscollector/server.yml) and place under `/etc/dnscollector/config.yml`
 5. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh) to `/var/dnscollector/postrotate_query.sh`
 6. Ensure that the collecting port set in the previous step is accessible.
 7. Install `pdnssoc-cli`
