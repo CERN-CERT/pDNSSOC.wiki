@@ -56,15 +56,19 @@ A complete pDNSSOC deployment requires:
     ```sh
     pip install pdnssoc-cli
     ```
-8. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` or any preferred location. If you choose a different location, specify the path when using the command later (refer [here](https://github.com/CERN-CERT/pdnssoc-cli#usage)). Modify the configuration file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
+8. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
+
+<!---
+(Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` or any preferred location. If you choose a different location, specify the path when using the command later (refer [here](https://github.com/CERN-CERT/pdnssoc-cli#usage)). Modify the configuration file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).)
+-->
 
 9. Install `supervisor` tooling
     ```sh
     pip install supervisor superfsmon
     ```
-9.  Launch `supervisord` with the config file of the [template](../tree/main/files/configuration/supervisor/supervisord.conf).
+9.  Create the supervisord configuration file (`supervisord.conf`) under `/etc/pdnssoccli` and modify it based on the [template](../tree/main/files/configuration/supervisor/supervisord.conf). Finally, Launch `supervisord`.
     ```ssh
-    supervisord -c supervisord.conf
+    supervisord -c /etc/pdnssoccli/supervisord.conf
     ```
 10. That's it. Alerts can be found at `/var/dnscollector/alerts`.
 
