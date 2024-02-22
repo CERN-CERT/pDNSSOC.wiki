@@ -3,7 +3,18 @@ A complete pDNSSOC deployment requires:
   * The correlation solution (pDNSSOC)
 
 ## DNS sensor (pDNSSOC client)
-1. Install `go-dnscollector`
+1. Define the version of the `go-dnscollector` that you want to install:
+  * Manually check https://github.com/dmachard/go-dnscollector/releases/ and define the variable:
+    ```sh
+    GO_DNSCOLLECTOR_VERSION=X.X.X
+    ```
+
+  * Get the latest version:
+    ```sh
+    GO_DNSCOLLECTOR_VERSION=$(curl -s https://api.github.com/repos/dmachard/go-dnscollector/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
+    ```
+
+2. Install `go-dnscollector`
     ```sh
     curl -LO  "https://github.com/dmachard/go-dnscollector/releases/download/v${GO_DNSCOLLECTOR_VERSION}/go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     tar xvf "go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
