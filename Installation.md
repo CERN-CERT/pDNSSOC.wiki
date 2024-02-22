@@ -43,7 +43,7 @@ A complete pDNSSOC deployment requires:
 3. Create the directories:
   * To store configuration files:
     ```sh
-    mkdir -p /etc/dnscollector/
+    mkdir /etc/dnscollector/
     ```
   * To store incoming DNS logs:
     ```sh
