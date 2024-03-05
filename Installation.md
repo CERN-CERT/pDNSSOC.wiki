@@ -64,7 +64,7 @@ A complete pDNSSOC deployment requires:
 7. Install `pdnssoc-cli`
     ```sh
     sudo yum install python3-pip
-    pip install pdnssoc-cli
+    pip3 install pdnssoc-cli
     ```
 8. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
 
