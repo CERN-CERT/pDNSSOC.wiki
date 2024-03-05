@@ -36,25 +36,37 @@ A complete pDNSSOC deployment requires:
   * superfsmon
 -->
 
-1. Install `go-dnscollector`
+1. Define the version of the `go-dnscollector` that you want to install:
+  * Manually check https://github.com/dmachard/go-dnscollector/releases/ and define the variable:
+    ```sh
+    GO_DNSCOLLECTOR_VERSION=X.X.X
+    ```
+
+  * Get the latest version:
+    ```sh
+    GO_DNSCOLLECTOR_VERSION=$(curl -s https://api.github.com/repos/dmachard/go-dnscollector/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
+    ```
+
+2. Install `go-dnscollector`
     ```sh
     curl -LO  "https://github.com/dmachard/go-dnscollector/releases/download/v${GO_DNSCOLLECTOR_VERSION}/go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     tar xvf "go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     mv go-dnscollector /usr/bin/
     ```
-2. Create the directories and files:
+3. Create the directories and files:
     ```sh
     mkdir -p /etc/dnscollector/ /var/dnscollector/matches /var/dnscollector/alerts /var/dnscollector/tests
     touch /var/dnscollector/alerts/matches.json /var/dnscollector/tests/alert.last
     ```
-3. Adjust the configuration file, which is automatically generated as config.yml. Alternatively, create a new configuration file based on the provided [server template](../tree/main/files/configuration/dnscollector/server.yml) and place under `/etc/dnscollector/config.yml`
-4. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh) to `/var/dnscollector/postrotate_query.sh`
-5. Ensure that the collecting port set in the previous step is accessible.
-6. Install `pdnssoc-cli`
+4. Adjust the configuration file, which is automatically generated as config.yml. Alternatively, create a new configuration file based on the provided [server template](../tree/main/files/configuration/dnscollector/server.yml) and place under `/etc/dnscollector/config.yml`
+5. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh) to `/var/dnscollector/postrotate_query.sh`
+6. Ensure that the collecting port set in the previous step is accessible.
+7. Install `pdnssoc-cli`
     ```sh
+    sudo yum install python3-pip
     pip install pdnssoc-cli
     ```
-7. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
+8. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
 
 <!---
 (Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` or any preferred location. If you choose a different location, specify the path when using the command later (refer [here](https://github.com/CERN-CERT/pdnssoc-cli#usage)). Modify the configuration file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).)
