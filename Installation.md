@@ -98,7 +98,7 @@ All of the previous steps for the server part can be automated using the dockeri
     ```
 3. Fetch pdnssoc:
     ```sh
-    git clone --depth 1 --branch $LATEST_RELEASE_TAG https://github.com/CERN-CERT/pDNSSOC.git
+    git clone --depth 1 --branch v$LATEST_RELEASE_TAG https://github.com/CERN-CERT/pDNSSOC.git
     ```
 4. `cd files/docker`
 5. Populate `pdnssoccli.yml` according to the [configuration documentation](./configuration).
