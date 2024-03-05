@@ -55,7 +55,7 @@ A complete pDNSSOC deployment requires:
     ```
 3. Create the directories and files:
     ```sh
-    mkdir -p /etc/dnscollector/ /var/dnscollector/matches /var/dnscollector/alerts /var/dnscollector/tests
+    mkdir -p /etc/dnscollector/ /var/dnscollector/matches /var/dnscollector/alerts /var/dnscollector/tests /etc/pdnssoccli
     touch /var/dnscollector/alerts/matches.json /var/dnscollector/tests/alert.last
     ```
 4. Adjust the configuration file, which is automatically generated as config.yml. Alternatively, create a new configuration file based on the provided [server template](../tree/main/files/configuration/dnscollector/server.yml) and place under `/etc/dnscollector/config.yml`
