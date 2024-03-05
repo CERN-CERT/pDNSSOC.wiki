@@ -86,13 +86,23 @@ A complete pDNSSOC deployment requires:
 All of the previous steps for the server part can be automated using the dockerized pdnssoc version:
 
 1. Install `docker`, `docker-compose` and `git`.
-2. Fetch pdnssoc:
+2. Define the version of the `pdnssoc` that you want to install:
+  * Manually check https://github.com/CERN-CERT/pDNSSOC/releases/ and define the variable:
+    ```sh
+    LATEST_RELEASE_TAG=X.X.X
+    ```
+
+  * Get the latest version:
+    ```sh
+    LATEST_RELEASE_TAG=$(curl -s https://api.github.com/repos/CERN-CERT/pDNSSOC/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
+    ```
+3. Fetch pdnssoc:
     ```sh
     git clone --depth 1 --branch LATEST_RELEASE_TAG https://github.com/CERN-CERT/pDNSSOC.git
     ```
-3. `cd files/docker`
-4. Populate `pdnssoccli.yml` according to the [configuration documentation](./configuration).
-5. Run `docker-compose up`
+4. `cd files/docker`
+5. Populate `pdnssoccli.yml` according to the [configuration documentation](./configuration).
+6. Run `docker-compose up`
 
 In case you need to re-build the image, please use the following (after adjusting the tags to match the latest dependency versions):
 ```sh
