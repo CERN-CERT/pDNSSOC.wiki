@@ -56,7 +56,7 @@ A complete pDNSSOC deployment requires:
 3. Create the directories and files:
     ```sh
     mkdir -p /etc/dnscollector/ /var/dnscollector/matches /var/dnscollector/alerts /var/dnscollector/tests /etc/pdnssoccli
-    touch /var/dnscollector/alerts/matches.json /var/dnscollector/tests/alert.last
+    touch /var/dnscollector/alerts/matches.json /var/dnscollector/tests/alert.last /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt
     ```
 4. Adjust the configuration file, which is automatically generated as config.yml. Alternatively, create a new configuration file based on the provided [server template](../tree/main/files/configuration/dnscollector/server.yml) and place under `/etc/dnscollector/config.yml`
 5. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh) to `/var/dnscollector/postrotate_query.sh`
