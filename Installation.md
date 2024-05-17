@@ -62,8 +62,8 @@ A complete pDNSSOC deployment requires:
 5. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh) to `/var/dnscollector/postrotate_query.sh`
 6. Ensure that the collecting port set in the previous step is accessible and the port open. For exmaple:
     ```sh
-    sudo firewall-cmd --zone=public --add-port=6000/tcp --permanent
-    sudo firewall-cmd --zone=public --add-port=6000/udp --permanent
+    sudo firewall-cmd --zone=public --add-port=9001/tcp --permanent
+    sudo firewall-cmd --zone=public --add-port=9001/udp --permanent
     sudo firewall-cmd --reload
     ```
 7. Install `pdnssoc-cli`
