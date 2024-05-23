@@ -65,7 +65,8 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     go-dnscollector -c /etc/dnscollector/config.yml
     ```
 
-## Correllator installed on the pDNSSOC (pDNSSOC server)
+## Correlator 
+!!! Installed in the pDNSSOC instance (pDNSSOC server) !!!
 
 ### Direct
 <!---
