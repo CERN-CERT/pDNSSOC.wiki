@@ -99,43 +99,24 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     ```sh
     pip3 install supervisor superfsmon
     ```
-6.  Create the supervisord configuration file (`supervisord.conf`) under `/etc/pdnssoccli` and modify it based on the [template](../tree/main/files/configuration/supervisor/supervisord.conf). Finally, launch `supervisord`.
+6.  Create the supervisord configuration file (`supervisord.conf`) under `/etc/pdnssoccli` and modify it based on the [template](../tree/main/files/configuration/supervisor/supervisord.conf). 
+    ```sh
+    chown -R dnscollector:dnscollector /etc/pdnssoccli /var/dnscollector
+    ```
+7. Finally, launch `supervisord`.
+
+    A. Configure the [corelator as a service](../tree/main/files/configuration/pdnssoccli/supervisord.service):
+    ```sh
+    vim /etc/systemd/system/supervisord.service
+    systemctl daemon-reload
+    systemctl start supervisord
+    systemctl enable supervisord
+    systemctl status supervisord
+    journalctl -u supervisord
+    ```
+
+    B. Manual execution:
     ```ssh
     supervisord -c /etc/pdnssoccli/supervisord.conf
     ```
-7. That's it. Alerts can be found at `/var/dnscollector/alerts`.
 
-### Docker
-All of the previous steps for the server part can be automated using the dockerized pdnssoc version:
-
-1. Install `docker`, `docker-compose` and `git`.
-2. Define the version of the `pdnssoc` that you want to install:
-  * Manually check https://github.com/CERN-CERT/pDNSSOC/releases/ and define the variable:
-    ```sh
-    LATEST_RELEASE_TAG=X.X.X
-    ```
-
-  * Get the latest version:
-    ```sh
-    LATEST_RELEASE_TAG=$(curl -s https://api.github.com/repos/CERN-CERT/pDNSSOC/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
-    ```
-3. Fetch pdnssoc:
-    ```sh
-    git clone --depth 1 --branch v$LATEST_RELEASE_TAG https://github.com/CERN-CERT/pDNSSOC.git
-    ```
-4. `cd files/docker`
-5. Populate `pdnssoccli.yml` according to the [configuration documentation](./configuration).
-6. Run `docker-compose up`
-
-In case you need to re-build the image, please use the following (after adjusting the tags to match the latest dependency versions):
-```sh
-cd files/docker
-docker build . -t pdnssoc --build-arg GO_DNSCOLLECTOR_VERSION="0.35.0" --build-arg PDNSSOC_CLI_VERSION="v0.0.2"
-```
-
-## Important directories
-* `/var/dnscollector/queries/`: One of the default flows for the receiving dns collector is compressing and storing the unfiltered DNS traffic for future correlation. In this directory you will find multiple archives per day hosting the aggregated received DNS traffic.
-* `/var/dnscollector/matches/`: DNS log entries matching the IOC lists defined during ingestion. These files are afterwards enriched with threat intelligence data and stored in `/var/dnscollector/alerts/`.
-* `/var/dnscollector/alerts/`: JSON files ready to be ingested in logging and alerting systems (e.g. Opensearch) or consumed by tools to generate notifications.
-* `/var/dnscollector/misp_domains.txt`: New-line separated file with malicious domains fetched by MISP servers defined in `/etc/dnscollector/pdnssoccli.yml`. Those are used for DNS request correlation.
-* `/var/dnscollector/misp_domains.txt`: New-line separated file with malicious IPs fetched by MISP servers defined in `/etc/dnscollector/pdnssoccli.yml`. Those are used for DNS response correlation.
