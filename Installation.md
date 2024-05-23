@@ -33,8 +33,11 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     chcon -t bin_t /usr/bin/go-dnscollector
     ```
 5. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
+
     A. For the DNS sensor (pDNSSOC client) use the [client template](../tree/main/files/configuration/dnscollector/client.yml).
+
     B. For pDNSSOC (pDNSSOC server) use the [server template](../tree/main/files/configuration/dnscollector/server.yml).
+
 6. Create the directory with the correct permissions and move the configuration file into it.
     ```sh
     mkdir /etc/dnscollector
