@@ -3,27 +3,55 @@ A complete pDNSSOC deployment requires:
   * The correlation solution (pDNSSOC)
 
 ## DNS sensor (pDNSSOC client)
-1. Define the version of the `go-dnscollector` that you want to install:
-  * Manually check https://github.com/dmachard/go-dnscollector/releases/ and define the variable:
+1. Create the user that will run the service:
     ```sh
-    GO_DNSCOLLECTOR_VERSION=X.X.X
+    sudo useradd --system --no-create-home --shell /usr/sbin/nologin dnscollector
     ```
+2. Define the version of the `go-dnscollector` that you want to install:
 
-  * Get the latest version:
+    A. Get the latest version:
     ```sh
     GO_DNSCOLLECTOR_VERSION=$(curl -s https://api.github.com/repos/dmachard/go-dnscollector/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
     ```
 
-2. Install `go-dnscollector`
+    B. Manually check https://github.com/dmachard/go-dnscollector/releases/ and define the variable:
+    ```sh
+    GO_DNSCOLLECTOR_VERSION=X.X.X
+    ```
+
+3. Install `go-dnscollector`
     ```sh
     curl -LO  "https://github.com/dmachard/go-dnscollector/releases/download/v${GO_DNSCOLLECTOR_VERSION}/go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     tar xvf "go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     mv go-dnscollector /usr/bin/
     ```
-2. Adjust the configuration file, which is automatically generated as config.yml. Alternatively, create a new configuration file based on the provided [client template](../tree/main/files/configuration/dnscollector/client.yml).
-3. Start the collector
+4. Adjust the permissions for the user to be able to run go-dnscollector:
     ```sh
-    go-dnscollector -c config.yml
+    chown dnscollector:dnscollector /usr/bin/go-dnscollector
+    chmod +x /usr/bin/go-dnscollector
+    chcon -t bin_t /usr/bin/go-dnscollector
+    ```
+5. Adjust the configuration file, which is automatically generated as config.yml. Alternatively, create a new configuration file based on the provided [client template](../tree/main/files/configuration/dnscollector/client.yml).
+6. Create the directory with the correct permissions and move the configuration file into it.
+    ```sh
+    mkdir /etc/dnscollector
+    mv client.yml /etc/dnscollector
+    chown -R dnscollector:dnscollector /etc/dnscollector
+    ```
+7. Execute the collector:
+
+    A. Configure the [collector as a service][client template](../tree/main/files/configuration/dnscollector/dnscollector.service):
+    ```sh
+    vim /etc/systemd/system/dnscollector.service
+    systemctl daemon-reload
+    systemctl start dnscollector
+    systemctl enable dnscollector
+    systemctl status dnscollector
+    journalctl -u dnscollector
+    ```
+    B. Start the collector manually:
+    ```sh
+    go-dnscollector -c /etc/dnscollector/config.yml
     ```
 
 ## pDNSSOC (pDNSSOC server)
