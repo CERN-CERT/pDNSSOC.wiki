@@ -46,7 +46,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     ```
 7. Execute the collector:
 
-    A. Configure the [collector as a service][client template](../tree/main/files/configuration/dnscollector/dnscollector.service):
+    A. Configure the [collector as a service](../tree/main/files/configuration/dnscollector/dnscollector.service):
     ```sh
     vim /etc/systemd/system/dnscollector.service
     systemctl daemon-reload
