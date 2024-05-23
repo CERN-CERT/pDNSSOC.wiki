@@ -41,7 +41,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
 6. Create the directory with the correct permissions and move the configuration file into it.
     ```sh
     mkdir /etc/dnscollector
-    mv client.yml /etc/dnscollector
+    mv config.yml /etc/dnscollector
     chown -R dnscollector:dnscollector /etc/dnscollector
     ```
 7. Execute the collector:
