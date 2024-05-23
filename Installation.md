@@ -2,7 +2,8 @@ A complete pDNSSOC deployment requires:
   * A collector on the DNS server
   * The correlation solution (pDNSSOC)
 
-## DNS sensor (pDNSSOC client)
+## Collector 
+_**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC server) !!!**_
 1. Create the user that will run the service:
     ```sh
     sudo useradd --system --no-create-home --shell /usr/sbin/nologin dnscollector
@@ -31,7 +32,9 @@ A complete pDNSSOC deployment requires:
     chmod +x /usr/bin/go-dnscollector
     chcon -t bin_t /usr/bin/go-dnscollector
     ```
-5. Adjust the configuration file, which is automatically generated as config.yml. Alternatively, create a new configuration file based on the provided [client template](../tree/main/files/configuration/dnscollector/client.yml).
+5. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
+    A. For the DNS sensor (pDNSSOC client) use the [client template](../tree/main/files/configuration/dnscollector/client.yml).
+    B. For pDNSSOC (pDNSSOC server) use the [server template](../tree/main/files/configuration/dnscollector/server.yml).
 6. Create the directory with the correct permissions and move the configuration file into it.
     ```sh
     mkdir /etc/dnscollector
@@ -54,66 +57,49 @@ A complete pDNSSOC deployment requires:
     go-dnscollector -c /etc/dnscollector/config.yml
     ```
 
-## pDNSSOC (pDNSSOC server)
+## Correllator installed on the pDNSSOC (pDNSSOC server)
 
 ### Direct
 <!---
-1. Ensure the following requirements are installed:
+0. Ensure the following requirements are installed:
   * python3
   * supervisor
   * superfsmon
 -->
 
-1. Define the version of the `go-dnscollector` that you want to install:
-  * Manually check https://github.com/dmachard/go-dnscollector/releases/ and define the variable:
+1. Create the directories and files:
     ```sh
-    GO_DNSCOLLECTOR_VERSION=X.X.X
+    mkdir -p /etc/dnscollector/ /var/dnscollector/matches /var/dnscollector/alerts /etc/pdnssoccli
+    touch /var/dnscollector/alerts/matches.json /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt
+    chown -R dnscollector:dnscollector /etc/dnscollector/ /var/dnscollector
     ```
-
-  * Get the latest version:
+2. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh) to `/var/dnscollector/postrotate_query.sh`
+3. Ensure that the collecting port set in the previous step is accessible and the port open. For exmaple:
     ```sh
-    GO_DNSCOLLECTOR_VERSION=$(curl -s https://api.github.com/repos/dmachard/go-dnscollector/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
-    ```
-
-2. Install `go-dnscollector`
-    ```sh
-    curl -LO  "https://github.com/dmachard/go-dnscollector/releases/download/v${GO_DNSCOLLECTOR_VERSION}/go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
-    tar xvf "go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
-    mv go-dnscollector /usr/bin/
-    ```
-3. Create the directories and files:
-    ```sh
-    mkdir -p /etc/dnscollector/ /var/dnscollector/matches /var/dnscollector/alerts /var/dnscollector/tests /etc/pdnssoccli
-    touch /var/dnscollector/alerts/matches.json /var/dnscollector/tests/alert.last /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt
-    ```
-4. Adjust the configuration file, which is automatically generated as config.yml. Alternatively, create a new configuration file based on the provided [server template](../tree/main/files/configuration/dnscollector/server.yml) and place under `/etc/dnscollector/config.yml`
-5. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh) to `/var/dnscollector/postrotate_query.sh`
-6. Ensure that the collecting port set in the previous step is accessible and the port open. For exmaple:
-    ```sh
-    sudo firewall-cmd --zone=public --add-port=9001/tcp --permanent
-    sudo firewall-cmd --zone=public --add-port=9001/udp --permanent
+    sudo firewall-cmd --zone=public --add-port=7001/tcp --permanent
+    sudo firewall-cmd --zone=public --add-port=7001/udp --permanent
     sudo firewall-cmd --reload
     ```
-7. Install `pdnssoc-cli`
+4. Install `pdnssoc-cli`
     ```sh
     sudo yum install python3-pip
     pip3 install pdnssoc-cli
     ```
-8. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
+5. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
 
 <!---
 (Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` or any preferred location. If you choose a different location, specify the path when using the command later (refer [here](https://github.com/CERN-CERT/pdnssoc-cli#usage)). Modify the configuration file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).)
 -->
 
-8. Install `supervisor` tooling
+6. Install `supervisor` tooling
     ```sh
     pip3 install supervisor superfsmon
     ```
-9.  Create the supervisord configuration file (`supervisord.conf`) under `/etc/pdnssoccli` and modify it based on the [template](../tree/main/files/configuration/supervisor/supervisord.conf). Finally, launch `supervisord`.
+7.  Create the supervisord configuration file (`supervisord.conf`) under `/etc/pdnssoccli` and modify it based on the [template](../tree/main/files/configuration/supervisor/supervisord.conf). Finally, launch `supervisord`.
     ```ssh
     supervisord -c /etc/pdnssoccli/supervisord.conf
     ```
-10. That's it. Alerts can be found at `/var/dnscollector/alerts`.
+8. That's it. Alerts can be found at `/var/dnscollector/alerts`.
 
 ### Docker
 All of the previous steps for the server part can be automated using the dockerized pdnssoc version:
