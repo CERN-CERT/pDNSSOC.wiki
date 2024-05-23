@@ -36,7 +36,12 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
 
     A. For the DNS sensor (pDNSSOC client) use the [client template](../tree/main/files/configuration/dnscollector/client.yml).
 
-    B. For pDNSSOC (pDNSSOC server) use the [server template](../tree/main/files/configuration/dnscollector/server.yml).
+    B. For pDNSSOC (pDNSSOC server) use the [server template](../tree/main/files/configuration/dnscollector/server.yml). You also need to create the directories and files:
+    ```sh
+    mkdir -p /etc/dnscollector/ /var/dnscollector/matches /var/dnscollector/alerts /etc/pdnssoccli
+    touch /var/dnscollector/alerts/matches.json /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt
+    chown -R dnscollector:dnscollector /etc/dnscollector/ /var/dnscollector
+    ```
 
 6. Create the directory with the correct permissions and move the configuration file into it.
     ```sh
@@ -70,39 +75,34 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
   * superfsmon
 -->
 
-1. Create the directories and files:
-    ```sh
-    mkdir -p /etc/dnscollector/ /var/dnscollector/matches /var/dnscollector/alerts /etc/pdnssoccli
-    touch /var/dnscollector/alerts/matches.json /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt
-    chown -R dnscollector:dnscollector /etc/dnscollector/ /var/dnscollector
-    ```
-2. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh) to `/var/dnscollector/postrotate_query.sh`
-3. Ensure that the collecting port set in the previous step is accessible and the port open. For exmaple:
+
+1. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh) to `/var/dnscollector/postrotate_query.sh`
+2. Ensure that the collecting port set in the previous step is accessible and the port open. For exmaple:
     ```sh
     sudo firewall-cmd --zone=public --add-port=7001/tcp --permanent
     sudo firewall-cmd --zone=public --add-port=7001/udp --permanent
     sudo firewall-cmd --reload
     ```
-4. Install `pdnssoc-cli`
+3. Install `pdnssoc-cli`
     ```sh
     sudo yum install python3-pip
     pip3 install pdnssoc-cli
     ```
-5. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
+4. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
 
 <!---
 (Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` or any preferred location. If you choose a different location, specify the path when using the command later (refer [here](https://github.com/CERN-CERT/pdnssoc-cli#usage)). Modify the configuration file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).)
 -->
 
-6. Install `supervisor` tooling
+5. Install `supervisor` tooling
     ```sh
     pip3 install supervisor superfsmon
     ```
-7.  Create the supervisord configuration file (`supervisord.conf`) under `/etc/pdnssoccli` and modify it based on the [template](../tree/main/files/configuration/supervisor/supervisord.conf). Finally, launch `supervisord`.
+6.  Create the supervisord configuration file (`supervisord.conf`) under `/etc/pdnssoccli` and modify it based on the [template](../tree/main/files/configuration/supervisor/supervisord.conf). Finally, launch `supervisord`.
     ```ssh
     supervisord -c /etc/pdnssoccli/supervisord.conf
     ```
-8. That's it. Alerts can be found at `/var/dnscollector/alerts`.
+7. That's it. Alerts can be found at `/var/dnscollector/alerts`.
 
 ### Docker
 All of the previous steps for the server part can be automated using the dockerized pdnssoc version:
