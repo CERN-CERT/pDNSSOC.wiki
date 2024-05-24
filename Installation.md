@@ -66,7 +66,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     ```
 
 ## Correlator 
-!!! Installed in the pDNSSOC instance (pDNSSOC server) !!!
+**_!!! Installed in the pDNSSOC instance (pDNSSOC server) !!!_**
 
 ### Direct
 <!---
