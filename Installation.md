@@ -68,7 +68,6 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
 ## Correlator 
 **_!!! Installed in the pDNSSOC instance (pDNSSOC server) !!!_**
 
-### Direct
 <!---
 0. Ensure the following requirements are installed:
   * python3
