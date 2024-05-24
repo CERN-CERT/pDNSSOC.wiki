@@ -120,7 +120,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     supervisord -c /etc/pdnssoccli/supervisord.conf
     ```
 
-## Deploy a Testing DNS Server
+## Testing DNS Server
 
 To set up a test environment, you can easily deploy a Bind9 DNS server by following the steps outlined below. Please note that the provided template and installation instructions are intended for testing purposes only and are **NOT** suitable for a production environment. For best practices and production setups, please refer to the [Official Documentation](https://kb.isc.org/docs/bind-best-practices-recursive).
 
