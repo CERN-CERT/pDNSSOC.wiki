@@ -62,7 +62,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     ```
     B. Start the collector manually:
     ```sh
-    go-dnscollector --cconfig /etc/dnscollector/config.yml
+    go-dnscollector --config /etc/dnscollector/config.yml
     ```
 
 ## Correlator 
