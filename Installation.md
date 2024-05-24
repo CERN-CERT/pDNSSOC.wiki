@@ -128,7 +128,7 @@ If you want to deploy a test environment you can easily deploy a Bind9 DNS serve
     dnf copr enable isc/bind
     yum install isc-bind
     ```
-2. Create the user and the right files and edit the `name.conf` file using the [template](../tree/main/files/configuration/test_lab/named.conf)
+2. Create log directory and edit the `name.conf` file using the [template](../tree/main/files/configuration/test_lab/named.conf)
     ```sh
     mkdir -p /var/log/named
     chown named:named /var/log/named
