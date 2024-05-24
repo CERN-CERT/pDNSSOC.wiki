@@ -116,7 +116,36 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     ```
 
     B. Manual execution:
-    ```ssh
+    ```sh
     supervisord -c /etc/pdnssoccli/supervisord.conf
     ```
+## Test DNS server
 
+If you want to deploy a test environment you can easily deploy a Bind9 DNS server following these steps:
+
+1. Install Bind9 
+    ```sh
+    dnf copr enable isc/bind
+    yum install isc-bind
+    ```
+2. Create the user and the right files and edit the `name.conf` file using the [template](../tree/main/files/configuration/test_lab/named.conf)
+    ```sh
+    mkdir -p /var/log/named
+    chown named:named /var/log/named
+    vim /etc/opt/isc/scls/isc-bind/named.conf
+    named-checkconf /etc/opt/isc/scls/isc-bind/named.conf
+    ```
+3. Start and enable the DNS service
+    ```sh
+    systemctl start isc-bind-named
+    systemctl enable isc-bind-named
+    systemctl status isc-bind-named
+    ```
+4. Open the internal firewall if you want to resolve domains from other instances
+    ```sh
+    systemctl start firewalld
+    systemctl enable firewalld
+    firewall-cmd --permanent --add-service=dns
+    firewall-cmd --reload
+    firewall-cmd --list-all
+    ```
