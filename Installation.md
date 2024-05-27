@@ -58,7 +58,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     systemctl start dnscollector
     systemctl enable dnscollector
     systemctl status dnscollector
-    journalctl -u dnscollector
+    journalctl -u -f dnscollector
     ```
     B. Start the collector manually:
     ```sh
@@ -70,7 +70,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
 
 ```sh
 # systemctl status dnscollector
-# journalctl -u dnscollector
+# journalctl -u -f dnscollector
 ```
 
 * Check if the process is running:
@@ -144,7 +144,7 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
     systemctl start supervisord
     systemctl enable supervisord
     systemctl status supervisord
-    journalctl -u supervisord
+    journalctl -u -f supervisord
     ```
 
     B. Manual execution:
