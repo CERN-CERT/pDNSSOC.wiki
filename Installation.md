@@ -77,7 +77,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
 # ps -aux | grep dnscollector
 dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-dnscollector -c /etc/dnscollector/config.yml
 ```
-* Check if the connection has been established:
+* Check if the connection has been established. We will use the port [7001](../tree/main/files/configuration/dnscollector/server.yml#L21) as example:
 
     A. From the DNS sensor:
     ```sh
