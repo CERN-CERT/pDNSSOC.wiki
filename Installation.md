@@ -94,6 +94,7 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
 * Check if the pDNSSOC collector is receiving logs:
 ```sh
 # tail /var/dnscollector/queries.json
+# tcpdump -i eth0 -A port 7001
 ```
 
 
