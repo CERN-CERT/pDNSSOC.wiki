@@ -159,11 +159,15 @@ systemctl start supervisord
 # ps -aux | grep supervisord
 dnscoll+   19392  0.0  0.7  30060 25412 ?        Ss   11:55   0:00 /usr/bin/python3 /usr/local/bin/supervisord -c /etc/pdnssoccli/supervisord.conf
 ```
+* Check the location where pDNSSOC was installed:
+```sh
+# pip show pdnssoc-cli
+```
 * Verify that the pDNSSOC command line tool works
 ```sh
-pdnssoc-cli fetch-iocs
-pdnssoc-cli correlate
-pdnssoc-cli alert
+# pdnssoc-cli fetch-iocs
+# pdnssoc-cli correlate
+# pdnssoc-cli alert
 ```
 * Check if the IOCs could be fetched from MISP
 ```sh
