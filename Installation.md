@@ -152,7 +152,7 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
 
 * Check that the service is running
 ```sh
-systemctl start supervisord
+# systemctl start supervisord
 ```
 * Check that the process is running:
 ```sh
@@ -210,3 +210,11 @@ To set up a test environment, you can easily deploy a Bind9 DNS server by follow
     firewall-cmd --reload
     firewall-cmd --list-all
     ```
+### Test installation
+
+* Check that the DNS can resolve domains. 
+```sh
+host1# dig @IP_DNS maliciousdomain.com
+dns# dnstap-read /var/log/named/dnstap.log
+27-May-2024 17:57:01.255 CQ IP_HOST1:47263 -> IP_DNS:53 UDP 49b maliciousdomain.com/IN/A
+```
