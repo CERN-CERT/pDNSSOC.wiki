@@ -64,6 +64,36 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     ```sh
     go-dnscollector -config /etc/dnscollector/config.yml
     ```
+### Test installation
+
+* Check if the service is running:
+
+```sh
+# systemctl status dnscollector
+```
+
+* Check if the process is running:
+```sh
+# ps -aux | grep dnscollector
+dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-dnscollector -c /etc/dnscollector/config.yml
+```
+* Check if the connection has been established:
+
+    A. From the DNS sensor:
+    ```sh
+    # netstat -putan | grep 7001
+    tcp        0      0 IP_DNS:59450            IP_PDNSSOC:7001         ESTABLISHED 37571/go-dnscollect 
+    ```
+    B. From pDNSSOC:
+    ```sh
+    # netstat -putan | grep 7001
+    tcp6       0      0 :::7001                 :::*                    LISTEN      19378/go-dnscollect 
+    tcp6       0      0 IP_PDNSSOC:7001         IP_DNS:59450            ESTABLISHED 19378/go-dnscollect
+    ```
+* Check if the pDNSSOC collector is receiving logs:
+```sh
+# tail /var/dnscollector/queries.json
+```
 
 ## Correlator 
 **_!!! Installed in the pDNSSOC instance (pDNSSOC server) !!!_**
@@ -118,8 +148,35 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     ```sh
     supervisord -c /etc/pdnssoccli/supervisord.conf
     ```
+### Test installation
 
-## Testing DNS Server
+* Check that the service is running
+```sh
+systemctl start supervisord
+```
+* Check that the process is running:
+```sh
+# ps -aux | grep supervisord
+dnscoll+   19392  0.0  0.7  30060 25412 ?        Ss   11:55   0:00 /usr/bin/python3 /usr/local/bin/supervisord -c /etc/pdnssoccli/supervisord.conf
+```
+* Verify that the pDNSSOC command line tool works
+```sh
+pdnssoc-cli fetch-iocs
+pdnssoc-cli correlate
+pdnssoc-cli alert
+```
+* Check if the IOCs could be fetched from MISP
+```sh
+# tail /var/dnscollector/misp_domains.txt 
+# tail /var/dnscollector/misp_ips.txt 
+```
+* Test a malicious domain resolution to check that the alerts are created. You can use any domain from the misp_domains.txt, 
+```sh
+# dig @IP_DNS maliciousdomain.com
+# cat /var/dnscollector/queries.json | grep maliciousdomain.com
+```
+
+## DNS Server (for testing)
 
 To set up a test environment, you can easily deploy a Bind9 DNS server by following the steps outlined below. Please note that the provided template and installation instructions are intended for testing purposes only and are **NOT** suitable for a production environment. For best practices and production setups, please refer to the [Official Documentation](https://kb.isc.org/docs/bind-best-practices-recursive).
 
