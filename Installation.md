@@ -66,10 +66,11 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     ```
 ### Test installation
 
-* Check if the service is running:
+* Check if the service is running and its logs:
 
 ```sh
 # systemctl status dnscollector
+# journalctl -u dnscollector
 ```
 
 * Check if the process is running:
@@ -94,6 +95,7 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
 ```sh
 # tail /var/dnscollector/queries.json
 ```
+
 
 ## Correlator 
 **_!!! Installed in the pDNSSOC instance (pDNSSOC server) !!!_**
