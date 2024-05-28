@@ -134,7 +134,7 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
     ```
 6.  Create the supervisord configuration file (`supervisord.conf`) under `/etc/pdnssoccli` and modify it based on the [template](../tree/main/files/configuration/supervisor/supervisord.conf). 
     ```sh
-    chown -R dnscollector:dnscollector /etc/pdnssoccli /var/dnscollector
+    chown -R root:dnscollector /etc/pdnssoccli
     ```
 7. Finally, launch `supervisord`.
 
