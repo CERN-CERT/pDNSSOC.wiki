@@ -71,6 +71,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
 ```sh
 # systemctl status dnscollector
 # journalctl -u -f dnscollector
+# go-dnscollector -config /etc/dnscollector/config.yml -test-config
 ```
 
 * Check if the process is running:
