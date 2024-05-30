@@ -189,6 +189,11 @@ dnscoll+   19392  0.0  0.7  30060 25412 ?        Ss   11:55   0:00 /usr/bin/pyth
 # pdnssoc-cli correlate
 # pdnssoc-cli alert
 ```
+* Verify that pdnssoccli.yml has a right format
+```sh
+# pip install yamllint
+# yamllint /etc/pdnssoccli/pdnssoccli.yml
+```
 * Check if the IOCs could be fetched from MISP
 ```sh
 # tail /var/dnscollector/misp_domains.txt 
