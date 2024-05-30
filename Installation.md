@@ -43,15 +43,15 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     touch /var/dnscollector/alerts/matches.json /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt
     chown -R root:dnscollector /etc/dnscollector/ /var/dnscollector
     ```
-6. Test the configuration file to make sure it doesn't have typos:
-    ```sh
-    go-dnscollector -config /etc/dnscollector/config.yml -test-config
-    ```
-7. Create the directory with the correct permissions and move the configuration file into it.
+6. Create the directory with the correct permissions and move the configuration file into it.
     ```sh
     mkdir /etc/dnscollector
     mv config.yml /etc/dnscollector
     chown -R root:dnscollector /etc/dnscollector
+    ```
+7. Test the configuration file to make sure it doesn't have typos:
+    ```sh
+    go-dnscollector -config /etc/dnscollector/config.yml -test-config
     ```
 8. Execute the collector:
 
