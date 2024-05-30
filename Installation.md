@@ -31,6 +31,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     chown dnscollector:dnscollector /usr/bin/go-dnscollector
     chmod +x /usr/bin/go-dnscollector
     chcon -t bin_t /usr/bin/go-dnscollector
+    setcap cap_net_raw=eip /usr/bin/go-dnscollector
     ```
 5. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
 
