@@ -49,7 +49,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     mkdir /etc/dnscollector
     mv config.yml /etc/dnscollector
     chown -R root:dnscollector /etc/dnscollector
-    chown -R dnscollector:dnscollector /etc/dnscollector/*  /var/dnscollector/*
+    chown -R dnscollector:dnscollector /etc/dnscollector/*
     ```
 7. Test the configuration file to make sure it doesn't have typos:
     ```sh
