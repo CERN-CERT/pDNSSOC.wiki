@@ -59,7 +59,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
 
     A. Configure the [collector as a service](../tree/main/files/configuration/dnscollector/dnscollector.service):
     ```sh
-    vim /etc/systemd/system/dnscollector.service
+    curl -o /etc/systemd/system/dnscollector.service https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/dnscollector.service
     systemctl daemon-reload
     systemctl start dnscollector
     systemctl enable dnscollector
@@ -156,7 +156,7 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
 
     A. Configure the [corelator as a service](../tree/main/files/configuration/pdnssoccli/supervisord.service):
     ```sh
-    vim /etc/systemd/system/supervisord.service
+    curl -o /etc/systemd/system/supervisord.service https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/pdnssoccli/supervisord.service
     systemctl daemon-reload
     systemctl start supervisord
     systemctl enable supervisord
