@@ -40,8 +40,9 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     B. For pDNSSOC (pDNSSOC server) use the [server template](../tree/main/files/configuration/dnscollector/server.yml). You also need to create the directories and files:
     ```sh
     mkdir -p /etc/dnscollector/ /var/dnscollector/matches /var/dnscollector/alerts /etc/pdnssoccli
+    chown root:dnscollector /etc/dnscollector/ /var/dnscollector
     touch /var/dnscollector/alerts/matches.json /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt
-    chown -R root:dnscollector /etc/dnscollector/ /var/dnscollector
+    chown -R dnscollector:dnscollector /etc/dnscollector/*  /var/dnscollector/*
     ```
 6. Create the directory with the correct permissions and move the configuration file into it.
     ```sh
