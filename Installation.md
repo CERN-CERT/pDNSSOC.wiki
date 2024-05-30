@@ -39,7 +39,7 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
 
     B. For pDNSSOC (pDNSSOC server) use the [server template](../tree/main/files/configuration/dnscollector/server.yml). You also need to create the directories and files:
     ```sh
-    mkdir -p /var/dnscollector/matches /var/dnscollector/alerts /etc/pdnssoccli
+    mkdir -p /var/dnscollector/matches /var/dnscollector/alerts
     chown root:dnscollector /var/dnscollector
     touch /var/dnscollector/alerts/matches.json /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt
     chown -R dnscollector:dnscollector /var/dnscollector/*
@@ -127,8 +127,15 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
     sudo yum install python3-pip
     pip3 install pdnssoc-cli
     ```
+4. Create the pdnssoc directory with the right permissions.
+    ```sh
+    chown root:dnscollector /etc/pdnssoccli
+    mkdir /etc/pdnssoccli
+    ```
 4. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
-
+     ```sh
+     vi /etc/pdnssoccli/pdnssoccli.yml
+     ```
 <!---
 (Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` or any preferred location. If you choose a different location, specify the path when using the command later (refer [here](https://github.com/CERN-CERT/pdnssoc-cli#usage)). Modify the configuration file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).)
 -->
@@ -137,9 +144,10 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
     ```sh
     pip3 install supervisor superfsmon
     ```
-6.  Create the supervisord configuration file (`supervisord.conf`) under `/etc/pdnssoccli` and modify it based on the [template](../tree/main/files/configuration/supervisor/supervisord.conf). 
-    ```sh
-    chown -R root:dnscollector /etc/pdnssoccli
+6.  Create the supervisord configuration file (`supervisord.conf`) under `/etc/pdnssoccli` and modify it based on the [template](../tree/main/files/configuration/supervisor/supervisord.conf).
+     ```sh
+     vi /etc/pdnssoccli/supervisord.conf
+     chown -R dnscollector:dnscollector /etc/pdnssoccli/*
     ```
 7. Finally, launch `supervisord`.
 
