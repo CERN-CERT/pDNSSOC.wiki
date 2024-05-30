@@ -115,25 +115,25 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
 -->
 
 
-1. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh):
-    ```sh
-    curl -o /etc/pdnssoccli/postrotate_query.sh https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/postrotate_query.sh
-    ```
-2. Ensure that the collecting port set in the previous step is accessible and the port open. For exmaple:
+1. Ensure that the collecting port set in the previous step is accessible and the port open. For exmaple:
     ```sh
     sudo firewall-cmd --zone=public --add-port=7001/tcp --permanent
     sudo firewall-cmd --zone=public --add-port=7001/udp --permanent
     sudo firewall-cmd --reload
     ```
-3. Install `pdnssoc-cli`
-    ```sh
-    sudo yum install python3-pip
-    pip3 install pdnssoc-cli
-    ```
-4. Create the pdnssoc directory with the right permissions.
+3. Create the pdnssoc directory with the right permissions.
     ```sh
     chown root:dnscollector /etc/pdnssoccli
     mkdir /etc/pdnssoccli
+    ```
+3. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh):
+    ```sh
+    curl -o /etc/pdnssoccli/postrotate_query.sh https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/postrotate_query.sh
+    ```
+4. Install `pdnssoc-cli`
+    ```sh
+    sudo yum install python3-pip
+    pip3 install pdnssoc-cli
     ```
 4. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
      ```sh
