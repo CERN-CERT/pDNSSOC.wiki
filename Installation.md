@@ -172,7 +172,7 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
 
 * Check that the service is running
 ```sh
-# systemctl start supervisord
+# systemctl status supervisord
 ```
 * Check that the process is running:
 ```sh
