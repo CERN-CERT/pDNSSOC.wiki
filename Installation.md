@@ -115,7 +115,10 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
 -->
 
 
-1. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh) to `/var/dnscollector/postrotate_query.sh`
+1. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh):
+    ```sh
+    curl -o /var/dnscollector/postrotate_query.sh https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/postrotate_query.sh
+    ```
 2. Ensure that the collecting port set in the previous step is accessible and the port open. For exmaple:
     ```sh
     sudo firewall-cmd --zone=public --add-port=7001/tcp --permanent
