@@ -123,8 +123,8 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
     ```
 3. Create the pdnssoc directory with the right permissions.
     ```sh
-    chown root:dnscollector /etc/pdnssoccli
     mkdir /etc/pdnssoccli
+    chown root:dnscollector /etc/pdnssoccli 
     ```
 3. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh):
     ```sh
