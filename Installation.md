@@ -198,7 +198,7 @@ To set up a test environment, you can easily deploy a Bind9 DNS server by follow
     mkdir -p /var/log/named
     chown named:named /var/log/named
     vim /etc/opt/isc/scls/isc-bind/named.conf
-    named-checkconf /etc/opt/isc/scls/isc-bind/named.conf
+    /opt/isc/isc-bind/root/usr/bin/named-checkconf /etc/opt/isc/scls/isc-bind/named.conf
     ```
 3. Start and enable the DNS service
     ```sh
