@@ -167,7 +167,6 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
     systemctl start supervisord
     systemctl enable supervisord
     systemctl status supervisord
-    journalctl -u supervisord -f
     ```
 
     B. Manual execution:
@@ -179,6 +178,7 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
 * Check that the service is running
 ```sh
 # systemctl status supervisord
+# journalctl -u supervisord -f
 ```
 * Check that the process is running:
 ```sh
