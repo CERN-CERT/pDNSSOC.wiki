@@ -173,6 +173,11 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
     ```sh
     supervisord -c /etc/pdnssoccli/supervisord.conf
     ```
+8. If you want to receive email alerts:
+    ```sh
+    curl -o /etc/pdnssoccli/alert_email.html https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/pdnssoccli/notification_email.html
+    ```
+
 ### Test installation
 
 * Check that the service is running
