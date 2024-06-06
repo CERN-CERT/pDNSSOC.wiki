@@ -63,8 +63,6 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     systemctl daemon-reload
     systemctl start dnscollector
     systemctl enable dnscollector
-    systemctl status dnscollector
-    journalctl -u dnscollector -f
     ```
     B. Start the collector manually:
     ```sh
