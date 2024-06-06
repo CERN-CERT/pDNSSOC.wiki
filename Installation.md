@@ -3,7 +3,7 @@ A complete pDNSSOC deployment requires:
   * A collector and a correlator on the pDNSSOC server
 
 ## Collectors
-_**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC server) !!!**_
+_**!!! Installed in both the DNS sensor and pDNSSOC server !!!**_
 1. Create the user that will run the service:
     ```sh
     sudo useradd --system --no-create-home --shell /usr/sbin/nologin dnscollector
@@ -33,24 +33,31 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     chcon -t bin_t /usr/bin/go-dnscollector
     setcap cap_net_raw=eip /usr/bin/go-dnscollector
     ```
-5. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
-
-    A. For the DNS sensor (pDNSSOC client) use the [client template](../tree/main/files/configuration/dnscollector/client.yml).
-
-    B. For pDNSSOC (pDNSSOC server) use the [server template](../tree/main/files/configuration/dnscollector/server.yml). You also need to create the directories and files:
+5. Create the directory with the correct permissions and move the configuration file into it.
     ```sh
+    mkdir /etc/dnscollector
+    chown -R root:dnscollector /etc/dnscollector
+    chown -R dnscollector:dnscollector /etc/dnscollector/*
+    ```
+
+6. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
+
+    Option A. For the **DNS sensor** use the [client template](../tree/main/files/configuration/dnscollector/client.yml).
+    ```sh
+    curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/client.yml
+    vi /etc/dnscollector/config.yml
+    ```
+    Option B. For **pDNSSOC server** use the [server template](../tree/main/files/configuration/dnscollector/server.yml):
+    ```sh
+    curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/server.yml
+    vi /etc/dnscollector/config.yml
+    ## In addition you need to create the following directories and files:
     mkdir -p /var/dnscollector/matches /var/dnscollector/alerts
     chown root:dnscollector /var/dnscollector
     touch /var/dnscollector/alerts/matches.json /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt /var/dnscollector/queries.json
     chown -R dnscollector:dnscollector /var/dnscollector/*
     ```
-6. Create the directory with the correct permissions and move the configuration file into it.
-    ```sh
-    mkdir /etc/dnscollector
-    mv config.yml /etc/dnscollector
-    chown -R root:dnscollector /etc/dnscollector
-    chown -R dnscollector:dnscollector /etc/dnscollector/*
-    ```
+
 7. Test the configuration file to make sure it doesn't have typos:
     ```sh
     go-dnscollector -config /etc/dnscollector/config.yml -test-config
@@ -67,6 +74,13 @@ _**!!! Installed in both the DNS sensor (pDNSSOC client) and pDNSSOC (pDNSSOC se
     B. Start the collector manually:
     ```sh
     go-dnscollector -config /etc/dnscollector/config.yml
+    ```
+
+9. !Only on the pDNSSOC collector! Ensure that the collecting port set in the [configuration file](../tree/main/files/configuration/dnscollector/server.yml) is accessible and the port open. For exmaple:
+    ```sh
+    sudo firewall-cmd --zone=public --add-port=7001/tcp --permanent
+    sudo firewall-cmd --zone=public --add-port=7001/udp --permanent
+    sudo firewall-cmd --reload
     ```
 ### Test installation
 
@@ -112,23 +126,16 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
   * superfsmon
 -->
 
-
-1. Ensure that the collecting port set in the previous step is accessible and the port open. For exmaple:
-    ```sh
-    sudo firewall-cmd --zone=public --add-port=7001/tcp --permanent
-    sudo firewall-cmd --zone=public --add-port=7001/udp --permanent
-    sudo firewall-cmd --reload
-    ```
-3. Create the pdnssoc directory with the right permissions.
+1. Create the pdnssoc directory with the right permissions.
     ```sh
     mkdir /etc/pdnssoccli
     chown root:dnscollector /etc/pdnssoccli 
     ```
-3. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh):
+2. Copy the [postrotate script](../tree/main/files/configuration/dnscollector/postrotate_query.sh):
     ```sh
     curl -o /etc/pdnssoccli/postrotate_query.sh https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/postrotate_query.sh
     ```
-4. Install `pdnssoc-cli`
+3. Install `pdnssoc-cli`
     ```sh
     sudo yum install python3-pip
     pip3 install pdnssoc-cli
