@@ -224,7 +224,9 @@ To set up a test environment, you can easily deploy a Bind9 DNS server by follow
     ```sh
     mkdir -p /var/log/named 
     chown named:named /var/log/named 
+    curl -o /etc/opt/isc/scls/isc-bind/named.conf https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/test_lab/named.conf
     vim /etc/opt/isc/scls/isc-bind/named.conf
+    chown named:named /etc/opt/isc/scls/isc-bind/named.conf
     sudo -u named /opt/isc/isc-bind/root/usr/bin/named-checkconf /etc/opt/isc/scls/isc-bind/named.conf
     ```
 3. Start and enable the DNS service
