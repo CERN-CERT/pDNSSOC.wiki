@@ -28,36 +28,37 @@ _**!!! Installed in both the DNS sensor and pDNSSOC server !!!**_
     ```
 4. Adjust the permissions for the user to be able to run go-dnscollector:
     ```sh
-    chown dnscollector:dnscollector /usr/bin/go-dnscollector
     chmod +x /usr/bin/go-dnscollector
     chcon -t bin_t /usr/bin/go-dnscollector
     setcap cap_net_raw=eip /usr/bin/go-dnscollector
     ```
-5. Create the directory with the correct permissions and move the configuration file into it.
-    ```sh
-    mkdir /etc/dnscollector
-    chown -R root:dnscollector /etc/dnscollector
-    chown -R dnscollector:dnscollector /etc/dnscollector/*
-    ```
 
-6. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
+5. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
 
     Option A. For the **DNS sensor** use the [client template](../tree/main/files/configuration/dnscollector/client.yml).
     ```sh
+    mkdir /etc/dnscollector
     curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/client.yml
     vi /etc/dnscollector/config.yml
     ```
     Option B. For **pDNSSOC server** use the [server template](../tree/main/files/configuration/dnscollector/server.yml):
     ```sh
+    mkdir /etc/dnscollector
     curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/server.yml
     vi /etc/dnscollector/config.yml
     ## In addition you need to create the following directories and files:
     mkdir -p /var/dnscollector/matches /var/dnscollector/alerts
-    chown root:dnscollector /var/dnscollector
     touch /var/dnscollector/alerts/matches.json /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt /var/dnscollector/queries.json
-    chown -R dnscollector:dnscollector /var/dnscollector/*
     ```
 
+6. Adjust files and directory permissions:
+    ```sh
+    chown dnscollector:dnscollector /usr/bin/go-dnscollector
+    chown -R root:dnscollector /etc/dnscollector
+    chown -R dnscollector:dnscollector /etc/dnscollector/*
+    chown root:dnscollector /var/dnscollector
+    chown -R dnscollector:dnscollector /var/dnscollector/*
+    ```
 7. Test the configuration file to make sure it doesn't have typos:
     ```sh
     go-dnscollector -config /etc/dnscollector/config.yml -test-config
