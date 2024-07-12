@@ -166,7 +166,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
     go-dnscollector -config /etc/dnscollector/config.yml
     ```
 
-### Testing and debugging pDNSSOC
+## Testing and debugging pDNSSOC
 
 * Check if the service is running and its logs:
 
