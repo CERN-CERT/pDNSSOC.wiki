@@ -13,65 +13,6 @@ A complete pDNSSOC deployment requires:
     - a DNS server with a `go-dnscollector` sender 
   * A pDNSSOC server: a `go-dnscollector` receiver + pDNSSOC 
 
-## Installing a go-dnscollector sender, on the DNS server
-
-1. Create the user that will run the service:
-    ```sh
-    sudo useradd --system --no-create-home --shell /usr/sbin/nologin dnscollector
-    ```
-2. Define the version of the `go-dnscollector` that you want to install:
-
-Get the latest version of `go-dnscollector`:
-    ```sh
-    GO_DNSCOLLECTOR_VERSION=$(curl -s https://api.github.com/repos/dmachard/go-dnscollector/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
-    ```
-
-3. Install `go-dnscollector`
-    ```sh
-    curl -LO  "https://github.com/dmachard/go-dnscollector/releases/download/v${GO_DNSCOLLECTOR_VERSION}/go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
-    tar xvf "go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
-    mv go-dnscollector /usr/bin/
-    ```
-4. Adjust the permissions for the user and create the directories needed to be able to run `go-dnscollector`:
-    ```sh
-    chmod +x /usr/bin/go-dnscollector
-    chcon -t bin_t /usr/bin/go-dnscollector
-    mkdir /etc/dnscollector
-    mkdir /var/dnscollector
-    chown dnscollector:dnscollector /usr/bin/go-dnscollector
-    chown -R root:dnscollector /etc/dnscollector
-    chown root:dnscollector /var/dnscollector
-    touch /var/dnscollector/queries.json
-    setcap cap_net_raw=eip /usr/bin/go-dnscollector
-    ```
-
-5. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
-
-    ```sh
-    mkdir /etc/dnscollector
-    curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/client.yml
-    vi /etc/dnscollector/config.yml
-    ```
- 
-6. Test the configuration file to make sure it doesn't have typos:
-    ```sh
-    go-dnscollector -config /etc/dnscollector/config.yml -test-config
-    ```
-7. Execute the collector:
-
-Configure the [collector as a service](../tree/main/files/configuration/dnscollector/dnscollector.service):
-    ```sh
-    curl -o /etc/systemd/system/dnscollector.service https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/dnscollector.service
-    systemctl daemon-reload
-    systemctl start dnscollector
-    systemctl enable dnscollector
-    ```
-
-For debugging purposes, it is possible to start `go-dnscollector` manually 
-    ```sh
-    go-dnscollector -config /etc/dnscollector/config.yml
-    ```
-
 ## Installing a pDNSSOC server
 
 ### Installing the go-dnscollector receiver
@@ -166,6 +107,64 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
 (Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` or any preferred location. If you choose a different location, specify the path when using the command later (refer [here](https://github.com/CERN-CERT/pdnssoc-cli#usage)). Modify the configuration file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).)
 -->
 
+## Installing a go-dnscollector sender, on the DNS server
+
+1. Create the user that will run the service:
+    ```sh
+    sudo useradd --system --no-create-home --shell /usr/sbin/nologin dnscollector
+    ```
+2. Define the version of the `go-dnscollector` that you want to install:
+
+Get the latest version of `go-dnscollector`:
+    ```sh
+    GO_DNSCOLLECTOR_VERSION=$(curl -s https://api.github.com/repos/dmachard/go-dnscollector/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
+    ```
+
+3. Install `go-dnscollector`
+    ```sh
+    curl -LO  "https://github.com/dmachard/go-dnscollector/releases/download/v${GO_DNSCOLLECTOR_VERSION}/go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
+    tar xvf "go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
+    mv go-dnscollector /usr/bin/
+    ```
+4. Adjust the permissions for the user and create the directories needed to be able to run `go-dnscollector`:
+    ```sh
+    chmod +x /usr/bin/go-dnscollector
+    chcon -t bin_t /usr/bin/go-dnscollector
+    mkdir /etc/dnscollector
+    mkdir /var/dnscollector
+    chown dnscollector:dnscollector /usr/bin/go-dnscollector
+    chown -R root:dnscollector /etc/dnscollector
+    chown root:dnscollector /var/dnscollector
+    touch /var/dnscollector/queries.json
+    setcap cap_net_raw=eip /usr/bin/go-dnscollector
+    ```
+
+5. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
+
+    ```sh
+    mkdir /etc/dnscollector
+    curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/client.yml
+    vi /etc/dnscollector/config.yml
+    ```
+ 
+6. Test the configuration file to make sure it doesn't have typos:
+    ```sh
+    go-dnscollector -config /etc/dnscollector/config.yml -test-config
+    ```
+7. Execute the collector:
+
+Configure the [collector as a service](../tree/main/files/configuration/dnscollector/dnscollector.service):
+    ```sh
+    curl -o /etc/systemd/system/dnscollector.service https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/dnscollector.service
+    systemctl daemon-reload
+    systemctl start dnscollector
+    systemctl enable dnscollector
+    ```
+
+For debugging purposes, it is possible to start `go-dnscollector` manually 
+    ```sh
+    go-dnscollector -config /etc/dnscollector/config.yml
+    ```
 
 ### Testing and debugging pDNSSOC
 
@@ -226,7 +225,7 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
 # cat /var/dnscollector/queries.json | grep maliciousdomain.com
 ```
 
-## DNS Server (for testing)
+### DNS Server (for testing)
 
 To set up a test environment, you can easily deploy a Bind9 DNS server by following the steps outlined below. Please note that the provided template and installation instructions are intended for testing purposes only and are **NOT** suitable for a production environment. For best practices and production setups, please refer to the [Official Documentation](https://kb.isc.org/docs/bind-best-practices-recursive).
 
