@@ -24,17 +24,20 @@ A complete pDNSSOC deployment requires:
 2. Define the version of the `go-dnscollector` that you want to install:
 
 Get the latest version of `go-dnscollector`:
-    ```sh
+
+   ```sh
     GO_DNSCOLLECTOR_VERSION=$(curl -s https://api.github.com/repos/dmachard/go-dnscollector/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
-    ```
+   ```
 
 3. Install `go-dnscollector`
+
     ```sh
     curl -LO  "https://github.com/dmachard/go-dnscollector/releases/download/v${GO_DNSCOLLECTOR_VERSION}/go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     tar xvf "go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     mv go-dnscollector /usr/bin/
     ```
 4. Adjust the permissions for the user and create the directories needed to be able to run `go-dnscollector`:
+
     ```sh
     chmod +x /usr/bin/go-dnscollector
     chcon -t bin_t /usr/bin/go-dnscollector
@@ -56,23 +59,26 @@ Get the latest version of `go-dnscollector`:
     ```
  
 6. Test the configuration file to make sure it doesn't have typos:
+
     ```sh
     go-dnscollector -config /etc/dnscollector/config.yml -test-config
     ```
 7. Execute the collector:
 
 Configure the [collector as a service](../tree/main/files/configuration/dnscollector/dnscollector.service):
-    ```sh
+
+   ```sh
     curl -o /etc/systemd/system/dnscollector.service https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/dnscollector.service
     systemctl daemon-reload
     systemctl start dnscollector
     systemctl enable dnscollector
-    ```
+   ```
 
 For debugging purposes, it is possible to start `go-dnscollector` manually 
-    ```sh
+
+   ```sh
     go-dnscollector -config /etc/dnscollector/config.yml
-    ```
+   ```
 
 8. Ensure that the collecting port set in the [configuration file](../tree/main/files/configuration/dnscollector/server.yml) is accessible and the port open. For exmaple:
     ```sh
@@ -99,6 +105,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
     pip3 install pdnssoc-cli
     ```
 3. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
+
      ```sh
      curl -o /etc/pdnssoccli/pdnssoccli.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/pdnssoccli/pdnssoccli.yml
      vi /etc/pdnssoccli/pdnssoccli.yml
