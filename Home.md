@@ -4,7 +4,7 @@
 
 pDNSSOC is a minimalistic component allowing DNS data to be centrally collected, and correlated with malicious domains / IPs from a MISP instance.
 
-## Installation verview
+## Installation overview
 
 A complete pDNSSOC deployment requires: 
   * Access to a MISP instance (URL + API key are needed)
