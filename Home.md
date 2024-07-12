@@ -4,7 +4,7 @@
 
 pDNSSOC is a minimalistic component allowing DNS data to be centrally collected, and correlated with malicious domains / IPs from a MISP instance.
 
-## Overview
+## Installation verview
 
 A complete pDNSSOC deployment requires: 
   * Access to a MISP instance (URL + API key are needed)
@@ -13,9 +13,9 @@ A complete pDNSSOC deployment requires:
     - a DNS server with a `go-dnscollector` sender 
   * A pDNSSOC server: a `go-dnscollector` receiver + pDNSSOC 
 
-## Installing a pDNSSOC server
+## pDNSSOC server
 
-### Installing the go-dnscollector receiver
+### go-dnscollector receiver
 
 1. Create the user that will run the service:
     ```sh
@@ -80,7 +80,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
     sudo firewall-cmd --zone=public --add-port=7001/udp --permanent
     sudo firewall-cmd --reload
     ```
-### Installing pDNSSOC
+### pDNSSOC
 
 <!---
 0. Ensure the following requirements are installed:
@@ -107,7 +107,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
 (Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` or any preferred location. If you choose a different location, specify the path when using the command later (refer [here](https://github.com/CERN-CERT/pdnssoc-cli#usage)). Modify the configuration file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).)
 -->
 
-## Installing a go-dnscollector sender, on the DNS server
+## go-dnscollector sender (DNS server side)
 
 1. Create the user that will run the service:
     ```sh
