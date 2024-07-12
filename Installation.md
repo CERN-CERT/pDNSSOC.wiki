@@ -1,7 +1,7 @@
 A complete pDNSSOC deployment requires: 
   * A collector on the DNS server
   * A collector and a correlator on the pDNSSOC server
-
+ 
 ## Collectors
 _**!!! Installed in both the DNS sensor and pDNSSOC server !!!**_
 1. Create the user that will run the service:
