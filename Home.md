@@ -81,7 +81,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
     go-dnscollector -config /etc/dnscollector/config.yml
    ```
 
-8. Ensure that the collecting port set in the [configuration file](../tree/main/files/configuration/dnscollector/server.yml) is accessible and the port open. For exmaple:
+8. Ensure that the collecting port set in the [configuration file](../tree/main/files/configuration/dnscollector/server.yml) is accessible and the port open. For example:
     ```sh
     sudo firewall-cmd --zone=public --add-port=7001/tcp --permanent
     sudo firewall-cmd --zone=public --add-port=7001/udp --permanent
