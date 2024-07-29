@@ -105,17 +105,24 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
 
 2. Install `pdnssoc-cli`
     ```sh
-    pip3 install pdnssoc-cli
+    pip3 install git+https://github.com/safer-trust/pdnssoc-cli.git@topic/packaging
     ```
 3. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
 
      ```sh
      curl -o /etc/pdnssoccli/pdnssoccli.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/pdnssoccli/pdnssoccli.yml
      vi /etc/pdnssoccli/pdnssoccli.yml
+    
      ```
 <!---
 (Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` or any preferred location. If you choose a different location, specify the path when using the command later (refer [here](https://github.com/CERN-CERT/pdnssoc-cli#usage)). Modify the configuration file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).)
 -->
+4. Create the cronjob to automate correlation and alerting:
+     ```sh
+     curl -o /etc/cron.d/pdnssoccli.cron https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/pdnssoccli/pdnssoccli.cron
+     chown -R dnscollector:dnscollector /etc/pdnssoccli/ && chmod -R u+rw /etc/pdnssoccli/
+     systemctl restart crond
+     ```
 
 ## go-dnscollector sender (DNS server side)
 
