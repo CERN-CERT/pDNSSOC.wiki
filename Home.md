@@ -46,6 +46,7 @@ Get the latest version of `go-dnscollector`:
     chown dnscollector:dnscollector /usr/bin/go-dnscollector
     chown -R root:dnscollector /etc/dnscollector
     chown root:dnscollector /var/dnscollector
+    mkdir -p /var/dnscollector/alerts /var/dnscollector/queries
     touch /var/dnscollector/alerts/matches.json /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt /var/dnscollector/queries/queries.json /var/dnscollector/alerts_db.txt
 
     setcap cap_net_raw=eip /usr/bin/go-dnscollector
