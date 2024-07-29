@@ -55,7 +55,6 @@ Get the latest version of `go-dnscollector`:
 5. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
 
     ```sh
-    mkdir /etc/dnscollector
     curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/server.yml
     vi /etc/dnscollector/config.yml
     ```
