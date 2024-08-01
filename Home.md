@@ -48,9 +48,8 @@ Get the latest version of `go-dnscollector`:
     chown root:dnscollector /var/dnscollector
     mkdir -p /var/dnscollector/alerts /var/dnscollector/queries /var/dnscollector/matches
     touch /var/dnscollector/alerts/matches.json /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt /var/dnscollector/queries/queries.json /var/dnscollector/alerts_db.txt /var/dnscollector/matches/matches_domains.json /var/dnscollector/matches/matches_ips.json
-    chown -R dnscollector:dnscollector /var/dnscollector/ && sudo chmod -R u+rw /var/dnscollector/
-
-    setcap cap_net_raw=eip /usr/bin/go-dnscollector
+    chown -R dnscollector:dnscollector /var/dnscollector/
+    chmod -R u+rw /var/dnscollector/
     ```
 
 5. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
@@ -58,7 +57,10 @@ Get the latest version of `go-dnscollector`:
     ```sh
     curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/server.yml
     vi /etc/dnscollector/config.yml
-    chown -R dnscollector:dnscollector /etc/dnscollector/ && sudo chmod -R u+rw /etc/dnscollector/
+    chown -R dnscollector:dnscollector /etc/dnscollector/
+    chmod -R u+rw /etc/dnscollector/ 
+    setcap cap_net_raw=eip /usr/bin/go-dnscollector
+
     ```
  
 6. Test the configuration file to make sure it doesn't have typos:
