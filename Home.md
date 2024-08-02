@@ -56,10 +56,10 @@ Get the latest version of `go-dnscollector`:
 
     ```sh
     curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/server.yml
-    vi /etc/dnscollector/config.yml
     chown -R dnscollector:dnscollector /etc/dnscollector/
     chmod -R u+rw /etc/dnscollector/ 
     setcap cap_net_raw=eip /usr/bin/go-dnscollector
+    vi /etc/dnscollector/config.yml
 
     ```
  
@@ -114,7 +114,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
      ```sh
      curl -o /etc/pdnssoccli/pdnssoccli.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/pdnssoccli/pdnssoccli.yml
      vi /etc/pdnssoccli/pdnssoccli.yml
-    
+
      ```
 <!---
 (Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` or any preferred location. If you choose a different location, specify the path when using the command later (refer [here](https://github.com/CERN-CERT/pdnssoc-cli#usage)). Modify the configuration file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).)
