@@ -60,7 +60,6 @@ Get the latest version of `go-dnscollector`:
     chmod -R u+rw /etc/dnscollector/ 
     setcap cap_net_raw=eip /usr/bin/go-dnscollector
     vi /etc/dnscollector/config.yml
-
     ```
  
 6. Test the configuration file to make sure it doesn't have typos:
@@ -113,6 +112,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
 
      ```sh
      curl -o /etc/pdnssoccli/pdnssoccli.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/pdnssoccli/pdnssoccli.yml
+
      vi /etc/pdnssoccli/pdnssoccli.yml
 
      ```
@@ -122,8 +122,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
 4. Create the cronjob to automate correlation and alerting:
      ```sh
      curl -o /etc/cron.d/pdnssoccli.cron https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/pdnssoccli/pdnssoccli.cron
-     chown -R dnscollector:dnscollector /etc/pdnssoccli/ && chmod -R u+rw /etc/pdnssoccli/
-     systemctl restart crond
+     service cron reload
      ```
 
 ## go-dnscollector sender (DNS server side)
