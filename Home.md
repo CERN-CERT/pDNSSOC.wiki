@@ -23,8 +23,6 @@ A complete pDNSSOC deployment requires:
     ```
 2. Define the version of the `go-dnscollector` that you want to install:
 
-Get the latest version of `go-dnscollector`:
-
    ```sh
     GO_DNSCOLLECTOR_VERSION=$(curl -s https://api.github.com/repos/dmachard/go-dnscollector/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
    ```
@@ -127,8 +125,6 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
     sudo useradd --system --no-create-home --shell /usr/sbin/nologin dnscollector
     ```
 2. Define the version of the `go-dnscollector` that you want to install:
-
-Get the latest version of `go-dnscollector`:
 
    ```sh
     GO_DNSCOLLECTOR_VERSION=$(curl -s https://api.github.com/repos/dmachard/go-dnscollector/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
