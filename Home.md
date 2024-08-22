@@ -39,7 +39,7 @@ A complete pDNSSOC deployment requires:
     ```sh
     chmod +x /usr/bin/go-dnscollector
     chcon -t bin_t /usr/bin/go-dnscollector
-    setcap cap_net_raw=eip /usr/bin/go-dnscollector
+    setcap cap_net_raw+ep /usr/bin/go-dnscollector
     chown dnscollector:dnscollector /usr/bin/go-dnscollector
 
     mkdir -p /var/dnscollector /var/dnscollector/alerts /var/dnscollector/queries /var/dnscollector/matches
@@ -142,7 +142,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
     ```sh
     chmod +x /usr/bin/go-dnscollector
     chcon -t bin_t /usr/bin/go-dnscollector
-    setcap cap_net_raw=eip /usr/bin/go-dnscollector
+    setcap cap_net_raw+ep /usr/bin/go-dnscollector
     chown dnscollector:dnscollector /usr/bin/go-dnscollector
 
     mkdir -p /var/dnscollector
