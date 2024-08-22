@@ -41,12 +41,10 @@ Get the latest version of `go-dnscollector`:
     ```sh
     chmod +x /usr/bin/go-dnscollector
     chcon -t bin_t /usr/bin/go-dnscollector
-    mkdir /etc/dnscollector
-    mkdir /var/dnscollector
+    setcap cap_net_raw=eip /usr/bin/go-dnscollector
     chown dnscollector:dnscollector /usr/bin/go-dnscollector
-    chown -R root:dnscollector /etc/dnscollector
-    chown root:dnscollector /var/dnscollector
-    mkdir -p /var/dnscollector/alerts /var/dnscollector/queries /var/dnscollector/matches
+
+    mkdir -p /var/dnscollector /var/dnscollector/alerts /var/dnscollector/queries /var/dnscollector/matches
     touch /var/dnscollector/alerts/matches.json /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt /var/dnscollector/queries/queries.json /var/dnscollector/alerts_db.txt /var/dnscollector/matches/matches_domains.json /var/dnscollector/matches/matches_ips.json
     chown -R dnscollector:dnscollector /var/dnscollector/
     chmod -R u+rw /var/dnscollector/
@@ -55,10 +53,10 @@ Get the latest version of `go-dnscollector`:
 5. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
 
     ```sh
+    mkdir -p /etc/dnscollector 
     curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/server.yml
     chown -R dnscollector:dnscollector /etc/dnscollector/
     chmod -R u+rw /etc/dnscollector/ 
-    setcap cap_net_raw=eip /usr/bin/go-dnscollector
     vi /etc/dnscollector/config.yml
     ```
  
@@ -98,10 +96,9 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
   * python3-pip
 -->
 
-1. Create the pdnssoc directory with the right permissions.
+1. Create the pdnssoc directory.
     ```sh
     mkdir /etc/pdnssoccli
-    chown root:dnscollector /etc/pdnssoccli 
     ```
 
 2. Install `pdnssoc-cli`
@@ -112,9 +109,8 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
 
      ```sh
      curl -o /etc/pdnssoccli/pdnssoccli.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/pdnssoccli/pdnssoccli.yml
-
+     chown -R dnscollector:dnscollector /etc/pdnssoccli
      vi /etc/pdnssoccli/pdnssoccli.yml
-
      ```
 <!---
 (Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` or any preferred location. If you choose a different location, specify the path when using the command later (refer [here](https://github.com/CERN-CERT/pdnssoc-cli#usage)). Modify the configuration file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).)
@@ -126,7 +122,6 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
      ```
 
 ## go-dnscollector sender (DNS server side)
-
 1. Create the user that will run the service:
     ```sh
     sudo useradd --system --no-create-home --shell /usr/sbin/nologin dnscollector
@@ -134,55 +129,63 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
 2. Define the version of the `go-dnscollector` that you want to install:
 
 Get the latest version of `go-dnscollector`:
-    ```sh
+
+   ```sh
     GO_DNSCOLLECTOR_VERSION=$(curl -s https://api.github.com/repos/dmachard/go-dnscollector/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
-    ```
+   ```
 
 3. Install `go-dnscollector`
+
     ```sh
     curl -LO  "https://github.com/dmachard/go-dnscollector/releases/download/v${GO_DNSCOLLECTOR_VERSION}/go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     tar xvf "go-dnscollector_${GO_DNSCOLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     mv go-dnscollector /usr/bin/
     ```
 4. Adjust the permissions for the user and create the directories needed to be able to run `go-dnscollector`:
+
     ```sh
     chmod +x /usr/bin/go-dnscollector
     chcon -t bin_t /usr/bin/go-dnscollector
-    mkdir /etc/dnscollector
-    mkdir /var/dnscollector
-    chown dnscollector:dnscollector /usr/bin/go-dnscollector
-    chown -R root:dnscollector /etc/dnscollector
-    chown root:dnscollector /var/dnscollector
-    touch /var/dnscollector/queries.json
     setcap cap_net_raw=eip /usr/bin/go-dnscollector
+    chown dnscollector:dnscollector /usr/bin/go-dnscollector
+
+    mkdir -p /var/dnscollector
+    chown -R dnscollector:dnscollector /var/dnscollector/
+    chmod -R u+rw /var/dnscollector/
     ```
 
 5. Adjust the configuration file, which is automatically generated as config.yml using the following templates:
 
     ```sh
-    mkdir /etc/dnscollector
+    mkdir -p /etc/dnscollector 
     curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/client.yml
+    chown -R dnscollector:dnscollector /etc/dnscollector/
+    chmod -R u+rw /etc/dnscollector/ 
     vi /etc/dnscollector/config.yml
     ```
  
 6. Test the configuration file to make sure it doesn't have typos:
+
     ```sh
     go-dnscollector -config /etc/dnscollector/config.yml -test-config
     ```
 7. Execute the collector:
 
 Configure the [collector as a service](../tree/main/files/configuration/dnscollector/dnscollector.service):
-    ```sh
+
+   ```sh
     curl -o /etc/systemd/system/dnscollector.service https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/dnscollector.service
     systemctl daemon-reload
     systemctl start dnscollector
     systemctl enable dnscollector
-    ```
+   ```
 
 For debugging purposes, it is possible to start `go-dnscollector` manually 
-    ```sh
+
+   ```sh
     go-dnscollector -config /etc/dnscollector/config.yml
-    ```
+   ```
+
 
 ## Testing and debugging pDNSSOC
 
