@@ -116,7 +116,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
 4. Create the cronjob to automate correlation and alerting:
      ```sh
      curl -o /etc/cron.d/pdnssoccli https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/pdnssoccli/pdnssoccli.cron
-     service cron reload
+     service crond reload
      ```
 
 ## go-dnscollector sender (DNS server side)
