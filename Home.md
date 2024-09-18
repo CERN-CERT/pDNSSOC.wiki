@@ -241,6 +241,57 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
 # dig @IP_DNS maliciousdomain.com
 # cat /var/dnscollector/queries.json | grep maliciousdomain.com
 ```
+  
+### Getting alerts
+#### email
+* Need to download the template from [github](https://github.com/CERN-CERT/pdnssoc-cli/blob/main/templates/alert_email.html) and put it in `/etc/pdnssoccli` as a file called `alert_email.html`
+
+#### slack
+
+* Add your slack webhook to the `/etc/pdnssoccli/pdnssoccli.yml` file (template can be found [here](https://github.com/CERN-CERT/pdnssoc-cli/blob/main/config/pdnssoccli.yml))
+
+#### mattermost
+* First create a webhook for mattermost:
+    * Start up mattermost and go to the team where you want to recieve the alerts
+    * In the top left corner you will see an icon which looks like a square grid (above the team icons), click on this
+    * A dropdown should appear, from here click 'Intergrations'
+    * Select 'Incoming Webhooks'
+    * 'Add Incoming Webhook'
+    * Fill out the form and save the webhook, you should then receive a url, copy this to your clipboard
+    * Now go to your pDNSSOC machine and edit the pdnssoc config file: `vi /etc/pdnssoccli/pdnssoccli.yml`
+    * Under the 'alerting' header, add the following configuration:
+        ```
+        slack:
+          slack_hook: <your mattermost webhook url>
+        ```
+    * Now you can use the command `pdnssoc-cli alert` and any **new** alerts should be sent automatically to the mattermost channel you configured
+
+#### telegram
+* Create a telegram bot which will be used for the pDNSSOC alerts:
+    * Search for 'BotFather' in telegram and write '/newbot' in the chat
+    * Follow the instructions and keep note of the API key given to you once the bot is created
+    * Add the bot to whichever telegram channel you would like to receive alerts
+    * Once the bot has been added, find the telegram channel ID. This can be done by accessing the telegram channel in the browser and copying the end digits (they should be in this format, including the hyphen: -0000000000). For a more in-depth tutorial on finding the telegram channel ID, click [here](https://neliosoftware.com/content/help/how-do-i-get-the-channel-id-in-telegram/). Once you have found the telegram channel ID, you must add the string '100' between the hyphen and the rest of the ID, like this:
+      Original = -9999999999
+      After = -1009999999999
+* Now that you have your telegram bot and API key, you need to change the configuration file of your pdnssoc-cli program:
+    * `vi /etc/pdnssoccli/pdnssoccli.yml`
+    * Add the following under the 'alerting' tab of the pdnssoc-cli config file (remember the indentation is important):
+       ```
+         telegram:
+           telegram_chat_id: <your_telegram_chat_ID>
+           telegram_bot_token: <your_telegram_bot_API_token>
+       ```
+* You can test this has worked by trying to send an alert using the command `pdnssoc-cli alert`
+
+### Updating the version
+* If you have already installed pdnssoc-cli on your machine you will need to run the commands below to update it:
+
+  ```
+  git clone https://github.com/CERN-CERT/pdnssoc-cli.git
+  cd pdnssoc-cli/
+  python3.11 -m pip install --force-reinstall .
+  ```
 
 ### DNS Server (for testing)
 
