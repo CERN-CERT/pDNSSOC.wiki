@@ -247,6 +247,7 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
 ### Webhooks 
 * Add your webhook to the `/etc/pdnssoccli/pdnssoccli.yml` file (template can be found [here](https://github.com/CERN-CERT/pdnssoc-cli/blob/main/config/pdnssoccli.yml))
     * It is now tested for Slack and Mattermost
+    * You use [templates](https://github.com/CERN-CERT/pdnssoc-cli/tree/main/templates) of the messages
     * Under the 'alerting' header, add the following configuration:
         ```
         slack: 
