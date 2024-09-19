@@ -52,7 +52,7 @@ A complete pDNSSOC deployment requires:
 
     ```sh
     mkdir -p /etc/dnscollector 
-    curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/server.yml
+    curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/config/dnscollector/server.yml
     chown -R dnscollector:dnscollector /etc/dnscollector/
     chmod -R u+rw /etc/dnscollector/ 
     vi /etc/dnscollector/config.yml
@@ -65,10 +65,10 @@ A complete pDNSSOC deployment requires:
     ```
 7. Execute the collector:
 
-Configure the [collector as a service](../tree/main/files/configuration/dnscollector/dnscollector.service):
+Configure the [collector as a service](../tree/main/config/dnscollector/dnscollector.service):
 
    ```sh
-    curl -o /etc/systemd/system/dnscollector.service https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/dnscollector.service
+    curl -o /etc/systemd/system/dnscollector.service https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/config/dnscollector/dnscollector.service
     systemctl daemon-reload
     systemctl start dnscollector
     systemctl enable dnscollector
@@ -80,7 +80,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
     go-dnscollector -config /etc/dnscollector/config.yml
    ```
 
-8. Ensure that the collecting port set in the [configuration file](../tree/main/files/configuration/dnscollector/server.yml) is accessible and the port open. For example:
+8. Ensure that the collecting port set in the [configuration file](../tree/main/config/dnscollector/server.yml) is accessible and the port open. For example:
     ```sh
     sudo firewall-cmd --zone=public --add-port=7001/tcp --permanent
     sudo firewall-cmd --zone=public --add-port=7001/udp --permanent
@@ -103,19 +103,17 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
     ```sh
     pip3 install git+https://github.com/safer-trust/pdnssoc-cli.git@topic/packaging
     ```
-3. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
+3. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](https://github.com/CERN-CERT/pdnssoc-cli/blob/main/config/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
 
      ```sh
-     curl -o /etc/pdnssoccli/pdnssoccli.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/pdnssoccli/pdnssoccli.yml
+     curl -o /etc/pdnssoccli/pdnssoccli.yml https://github.com/CERN-CERT/pdnssoc-cli/blob/main/config/pdnssoccli.yml
      chown -R dnscollector:dnscollector /etc/pdnssoccli
      vi /etc/pdnssoccli/pdnssoccli.yml
      ```
-<!---
-(Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` or any preferred location. If you choose a different location, specify the path when using the command later (refer [here](https://github.com/CERN-CERT/pdnssoc-cli#usage)). Modify the configuration file based on the [pdnssoccli template](../tree/main/files/configuration/pdnssoccli/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).)
--->
+
 4. Create the cronjob to automate correlation and alerting:
      ```sh
-     curl -o /etc/cron.d/pdnssoccli https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/pdnssoccli/pdnssoccli.cron
+     curl -o /etc/cron.d/pdnssoccli https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/config/pdnssoccli/pdnssoccli.cron
      service crond reload
      ```
 
@@ -154,7 +152,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
 
     ```sh
     mkdir -p /etc/dnscollector 
-    curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/client.yml
+    curl -o /etc/dnscollector/config.yml https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/config/dnscollector/client.yml
     chown -R dnscollector:dnscollector /etc/dnscollector/
     chmod -R u+rw /etc/dnscollector/ 
     vi /etc/dnscollector/config.yml
@@ -167,10 +165,10 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
     ```
 7. Execute the collector:
 
-Configure the [collector as a service](../tree/main/files/configuration/dnscollector/dnscollector.service):
+Configure the [collector as a service](../tree/main/config/dnscollector/dnscollector.service):
 
    ```sh
-    curl -o /etc/systemd/system/dnscollector.service https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/dnscollector/dnscollector.service
+    curl -o /etc/systemd/system/dnscollector.service https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/config/dnscollector/dnscollector.service
     systemctl daemon-reload
     systemctl start dnscollector
     systemctl enable dnscollector
@@ -197,7 +195,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
 # ps -aux | grep dnscollector
 dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-dnscollector -c /etc/dnscollector/config.yml
 ```
-* Check if the connection has been established. We will use the port [7001](../tree/main/files/configuration/dnscollector/server.yml#L21) as example:
+* Check if the connection has been established. We will use the port [7001](../tree/main/config/dnscollector/server.yml#L21) as example:
 
     A. From the DNS sensor:
     ```sh
@@ -253,8 +251,10 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
         ```
         slack: 
           hook: "https://hooks.slack.com/services/your_hook"
+          template: "/etc/pdnssoccli/slack.template"
         mattermost: 
           hook: "https://hooks.mattermost.com/services/your_hook"
+          template: "/etc/pdnssoccli/mattermost.template"
         ```
 #### Telegram
 * Create a telegram bot which will be used for the pDNSSOC alerts:
@@ -278,6 +278,7 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
          telegram:
            telegram_chat_id: <your_telegram_chat_ID>
            telegram_bot_token: <your_telegram_bot_API_key>
+           template: "/etc/pdnssoccli/telegram.template"
        ```
 * You can test this has worked by trying to send an alert using the command `pdnssoc-cli alert`
 
@@ -299,11 +300,11 @@ To set up a test environment, you can easily deploy a Bind9 DNS server by follow
     dnf copr enable isc/bind
     yum install isc-bind
     ```
-2. Create log directory and edit the `name.conf` file using the [template](../tree/main/files/configuration/test_lab/named.conf)
+2. Create log directory and edit the `name.conf` file using the [template](../tree/main/config/test_lab/named.conf)
     ```sh
     mkdir -p /var/log/named 
     chown named:named /var/log/named 
-    curl -o /etc/opt/isc/scls/isc-bind/named.conf https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/files/configuration/test_lab/named.conf
+    curl -o /etc/opt/isc/scls/isc-bind/named.conf https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/config/test_lab/named.conf
     vim /etc/opt/isc/scls/isc-bind/named.conf
     chown named:named /etc/opt/isc/scls/isc-bind/named.conf
     sudo -u named /opt/isc/isc-bind/root/usr/bin/named-checkconf /etc/opt/isc/scls/isc-bind/named.conf
