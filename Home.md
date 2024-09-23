@@ -103,10 +103,10 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
     ```sh
     pip3 install git+https://github.com/safer-trust/pdnssoc-cli.git@topic/packaging
     ```
-3. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](https://github.com/CERN-CERT/pdnssoc-cli/blob/main/config/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
+3. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](https://github.com/safer-trust/pdnssoc-cli/blob/main/config/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
 
      ```sh
-     curl -o /etc/pdnssoccli/pdnssoccli.yml https://github.com/CERN-CERT/pdnssoc-cli/blob/main/config/pdnssoccli.yml
+     curl -o /etc/pdnssoccli/pdnssoccli.yml https://github.com/safer-trust/pdnssoc-cli/blob/main/config/pdnssoccli.yml
      chown -R dnscollector:dnscollector /etc/pdnssoccli
      vi /etc/pdnssoccli/pdnssoccli.yml
      ```
@@ -242,12 +242,12 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
   
 ## Getting alerts
 ### email
-* You just need to download the template from [github](https://github.com/CERN-CERT/pdnssoc-cli/blob/main/templates/alert_email.html) and put it in `/etc/pdnssoccli` as a file called `alert_email.html`
+* You just need to download the template from [github](https://github.com/safer-trust/pdnssoc-cli/blob/main/templates/alert_email.html) and put it in `/etc/pdnssoccli` as a file called `alert_email.html`
 
 ### Webhooks 
-* Add your webhook to the `/etc/pdnssoccli/pdnssoccli.yml` file (template can be found [here](https://github.com/CERN-CERT/pdnssoc-cli/blob/main/config/pdnssoccli.yml))
+* Add your webhook to the `/etc/pdnssoccli/pdnssoccli.yml` file (template can be found [here](https://github.com/safer-trust/pdnssoc-cli/blob/main/config/pdnssoccli.yml))
     * It is now tested for Slack and Mattermost
-    * You use [templates](https://github.com/CERN-CERT/pdnssoc-cli/tree/main/templates) of the messages
+    * You use [templates](https://github.com/safer-trust/pdnssoc-cli/tree/main/templates) of the messages
     * Under the 'alerting' header, add the following configuration:
         ```
         slack: 
@@ -287,7 +287,7 @@ dnscoll+   37571  0.0  1.1 1395372 40108 ?       Ssl  May23   2:03 /usr/bin/go-d
 * If you have already installed pdnssoc-cli on your machine you will need to run the commands below to update it:
 
   ```
-  git clone https://github.com/CERN-CERT/pdnssoc-cli.git
+  git clone https://github.com/safer-trust/pdnssoc-cli.git
   cd pdnssoc-cli/
   python3.11 -m pip install --force-reinstall .
   ```
