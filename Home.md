@@ -101,7 +101,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
 
 2. Install `pdnssoc-cli`
     ```sh
-    pip3 install git+https://github.com/safer-trust/pdnssoc-cli.git@topic/packaging
+    pip3 install git+https://github.com/safer-trust/pdnssoc-cli.git
     ```
 3. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](https://github.com/safer-trust/pdnssoc-cli/blob/main/config/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
 
