@@ -106,7 +106,7 @@ For debugging purposes, it is possible to start `go-dnscollector` manually
 3. Create the pdnssoccli configuration file (`pdnssoccli.yml`) under `/etc/pdnssoccli` and modify it based on the [pdnssoccli template](https://github.com/safer-trust/pdnssoc-cli/blob/main/config/pdnssoccli.yml). For details, see the [configuration documentation](./configuration).
 
      ```sh
-     curl -o /etc/pdnssoccli/pdnssoccli.yml https://github.com/safer-trust/pdnssoc-cli/blob/main/config/pdnssoccli.yml
+     curl -o /etc/pdnssoccli/pdnssoccli.yml https://raw.githubusercontent.com/safer-trust/pdnssoc-cli/refs/heads/main/config/pdnssoccli.yml
      chown -R dnscollector:dnscollector /etc/pdnssoccli
      vi /etc/pdnssoccli/pdnssoccli.yml
      ```
