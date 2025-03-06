@@ -114,7 +114,7 @@ For debugging purposes, it is possible to start `dns-collector` manually
 4. Create the cronjob to automate correlation and alerting:
      ```sh
      curl -o /etc/cron.d/pdnssoccli https://raw.githubusercontent.com/CERN-CERT/pDNSSOC/main/config/pdnssoccli/pdnssoccli.cron
-     service crond reload
+     systemctl reload crond
      ```
 
 ## dns-collector sender (DNS server side)
