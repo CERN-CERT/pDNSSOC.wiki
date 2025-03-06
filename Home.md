@@ -9,8 +9,8 @@ pDNSSOC is a minimalistic component allowing DNS data to be centrally collected,
 A complete pDNSSOC deployment requires: 
   * Access to a MISP instance (URL + API key are needed)
   * A source of DNS data, for example:
-    - `dnstap` files (typically rsync'ed of SSH)
     - a DNS server with a `dns-collector` sender 
+    - `dnstap` files (typically rsync'ed of SSH)
   * A pDNSSOC server: a `dns-collector` receiver + pDNSSOC 
 
 ## pDNSSOC server
