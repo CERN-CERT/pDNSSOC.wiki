@@ -30,8 +30,8 @@ A complete pDNSSOC deployment requires:
 3. Install `dns-collector`
 
     ```sh
-    curl -LO  "https://github.com/dmachard/dns-collector/releases/download/v${DNS_COLLECTOR_VERSION}/go-dnscollector_${DNS_COLLECTOR_VERSION}_linux_amd64.tar.gz" && \
-    tar xvf "go-dnscollector_${DNS_COLLECTOR_VERSION}_linux_amd64.tar.gz" && \
+    curl -LO  "https://github.com/dmachard/dns-collector/releases/download/v${DNS_COLLECTOR_VERSION}/dns-collector_${DNS_COLLECTOR_VERSION}_linux_amd64.tar.gz" && \
+    tar xvf "dns-collector_${DNS_COLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     mv go-dnscollector /usr/bin/go-dnscollector
     ```
 4. Adjust the permissions for the user and create the directories needed to be able to run `dns-collector`:
@@ -131,8 +131,8 @@ For debugging purposes, it is possible to start `dns-collector` manually
 3. Install `dns-collector`
 
     ```sh
-    curl -LO  "https://github.com/dmachard/dns-collector/releases/download/v${DNS_COLLECTOR_VERSION}/go-dnscollector_${DNS_COLLECTOR_VERSION}_linux_amd64.tar.gz" && \
-    tar xvf "go-dnscollector_${DNS_COLLECTOR_VERSION}_linux_amd64.tar.gz" && \
+    curl -LO  "https://github.com/dmachard/dns-collector/releases/download/v${DNS_COLLECTOR_VERSION}/dns-collector_${DNS_COLLECTOR_VERSION}_linux_amd64.tar.gz" && \
+    tar xvf "dns-collector_${DNS_COLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     mv go-dnscollector /usr/bin/go-dnscollector
     ```
 4. Adjust the permissions for the user and create the directories needed to be able to run `dns-collector`:
