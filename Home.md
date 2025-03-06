@@ -32,15 +32,15 @@ A complete pDNSSOC deployment requires:
     ```sh
     curl -LO  "https://github.com/dmachard/dns-collector/releases/download/v${DNS_COLLECTOR_VERSION}/dns-collector_${DNS_COLLECTOR_VERSION}_linux_amd64.tar.gz" && \
     tar xvf "dns-collector_${DNS_COLLECTOR_VERSION}_linux_amd64.tar.gz" && \
-    mv dns-collector /usr/bin/
+    mv go-dnscollector /usr/bin/dnscollector
     ```
 4. Adjust the permissions for the user and create the directories needed to be able to run `dns-collector`:
 
     ```sh
-    chmod +x /usr/bin/dns-collector
-    chcon -t bin_t /usr/bin/dns-collector
-    setcap cap_net_raw+ep /usr/bin/dns-collector
-    chown dnscollector:dnscollector /usr/bin/dns-collector
+    chmod +x /usr/bin/dnscollector
+    chcon -t bin_t /usr/bin/dnscollector
+    setcap cap_net_raw+ep /usr/bin/dnscollector
+    chown dnscollector:dnscollector /usr/bin/dnscollector
 
     mkdir -p /var/dnscollector /var/dnscollector/alerts /var/dnscollector/queries /var/dnscollector/matches
     touch /var/dnscollector/alerts/matches.json /var/dnscollector/misp_ips.txt /var/dnscollector/misp_domains.txt /var/dnscollector/queries/queries.json /var/dnscollector/alerts_db.txt /var/dnscollector/matches/matches_domains.json /var/dnscollector/matches/matches_ips.json
@@ -61,7 +61,7 @@ A complete pDNSSOC deployment requires:
 6. Test the configuration file to make sure it doesn't have typos:
 
     ```sh
-    dns-collector -config /etc/dnscollector/config.yml -test-config
+    dnscollector -config /etc/dnscollector/config.yml -test-config
     ```
 7. Execute the collector:
 
@@ -77,7 +77,7 @@ Configure the [collector as a service](../tree/main/config/dnscollector/dnscolle
 For debugging purposes, it is possible to start `dns-collector` manually 
 
    ```sh
-    dns-collector -config /etc/dnscollector/config.yml
+    dnscollector -config /etc/dnscollector/config.yml
    ```
 
 8. Ensure that the collecting port set in the [configuration file](../tree/main/config/dnscollector/server.yml) is accessible and the port open. For example:
